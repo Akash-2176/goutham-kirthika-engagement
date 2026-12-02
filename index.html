@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#7d1626">
-<meta name="description" content="You are invited to the engagement of Goutham M & Kirthika R — Monday, 14 December 2026, 10:00 AM at Sri Thirumana Mandapam, T. Nagar, Chennai.">
+<meta name="description" content="You are invited to the engagement of Goutham M & Kirthika R — Monday, 14 December 2026, 10:00 AM at ShivaSakthi Mahal, Ambathurai.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Engagement Invitation">
 <meta property="og:title" content="Goutham M & Kirthika R · Engagement Invitation">
-<meta property="og:description" content="Monday, 14 December 2026 · 10:00 AM · Sri Thirumana Mandapam, T. Nagar, Chennai. Tap to open your invitation.">
+<meta property="og:description" content="Monday, 14 December 2026 · 10:00 AM · ShivaSakthi Mahal, Ambathurai. Tap to open your invitation.">
 <meta property="og:url" content="https://akash-2176.github.io/goutham-kirthika-engagement/">
 <meta property="og:image" content="https://akash-2176.github.io/goutham-kirthika-engagement/og.jpg">
 <meta property="og:image:secure_url" content="https://akash-2176.github.io/goutham-kirthika-engagement/og.jpg">
@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="Watercolour portrait of Goutham and Kirthika with their engagement date">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Goutham M & Kirthika R · Engagement Invitation">
-<meta name="twitter:description" content="Monday, 14 December 2026 · 10:00 AM · T. Nagar, Chennai">
+<meta name="twitter:description" content="Monday, 14 December 2026 · 10:00 AM · ShivaSakthi Mahal, Ambathurai">
 <meta name="twitter:image" content="https://akash-2176.github.io/goutham-kirthika-engagement/og.jpg">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="icon.png">
@@ -283,7 +283,7 @@ h1,h2{font:italic 400 calc(var(--s)*10.2)/1.04 "Playfair Display",Georgia,serif;
 /* ---- Edit the event details here ---- */
 const EV={
   start:'2026-12-14T10:00:00+05:30', end:'2026-12-14T14:00:00+05:30',
-  en:{groom:'Goutham M',bride:'Kirthika R',short:'Goutham & Kirthika',time:'10:00 AM onwards',venue:'Sri Thirumana Mandapam',addr:['T. Nagar, Chennai – 600 017','Tamil Nadu']},
+  en:{groom:'Goutham M',bride:'Kirthika R',short:'Goutham & Kirthika',time:'10:00 AM onwards',venue:'ShivaSakthi Mahal A/C',addr:['Mettupatti, Ambathurai','Tamil Nadu – 624 301'],map:'https://maps.app.goo.gl/eH7ppUXLx2uTsXUZ8'},
 };
 /* ---- Wording (\n = new line) ---- */
 const T={
@@ -311,7 +311,7 @@ function setLang(l){
     else{h.append(e.groom+' &',document.createElement('br'),e.bride)}}
   $('lname').textContent=e.short;
   const place=EV.en.venue+', '+EV.en.addr.join(', ');
-  $('dir').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(place);
+  $('dir').href=EV.en.map||'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(place);
   $('gcal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(`${t.evt} · ${e.groom} & ${e.bride}`)+'&dates='+z(start)+'/'+z(end)+'&location='+encodeURIComponent(e.venue+', '+e.addr.join(', '))+'&details='+encodeURIComponent(t.note.replace(/\n/g,' '));
   document.title='Engagement · '+e.short;
   const done=document.querySelector('.done');if(done)done.textContent=Date.now()<end?t.today:t.thanks;
