@@ -1,0 +1,28 @@
+/* Shared look for the couple's page, thank-you page, venue wall and memory book */
+@font-face{font-family:"Playfair Display";font-style:normal;font-weight:500 600;font-display:swap;src:url(f/playfair-display-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Playfair Display";font-style:italic;font-weight:400;font-display:swap;src:url(f/playfair-display-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:500;font-display:swap;src:url(f/cormorant-garamond-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:600;font-display:swap;src:url(f/cormorant-garamond-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:500 600;font-display:swap;src:url(f/cormorant-garamond-latin-500-italic.woff2) format("woff2")}
+@font-face{font-family:Allura;font-style:normal;font-weight:400;font-display:swap;src:url(f/allura-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Num;font-weight:400 500;font-display:swap;src:url(f/cinzel-latin-500-normal.woff2) format("woff2");unicode-range:U+0030-0039,U+003A;size-adjust:88%}
+@font-face{font-family:Num;font-weight:600 700;font-display:swap;src:url(f/cinzel-latin-600-normal.woff2) format("woff2");unicode-range:U+0030-0039,U+003A;size-adjust:88%}
+@font-face{font-family:Num;font-style:italic;font-weight:400 600;font-display:swap;src:url(f/cinzel-latin-500-normal.woff2) format("woff2");unicode-range:U+0030-0039,U+003A;size-adjust:88%}
+:root{color-scheme:light;--maroon:#7d1626;--maroon2:#94202f;--gold:#b8873a;--ink:#4b2e22;--cream:#f7ecd8;--line:rgba(184,135,58,.55);--serif:Num,"Cormorant Garamond",Georgia,serif;--display:"Playfair Display",Georgia,serif}
+*{box-sizing:border-box;min-width:0;margin:0}
+[hidden]{display:none!important}
+body{min-height:100dvh;background:var(--cream) url(a/paper.webp) 0 0/320px;color:var(--ink);font:500 17px/1.5 var(--serif);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);font-weight:500;color:var(--maroon);line-height:1.1;text-wrap:balance}
+.script{font-family:Allura,cursive;font-weight:400}
+button,a{-webkit-tap-highlight-color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid #c79a55;background:linear-gradient(180deg,var(--maroon2),var(--maroon));color:#fbefdc;font:600 16px/1 var(--serif);letter-spacing:.02em;text-decoration:none;cursor:pointer;box-shadow:0 5px 12px rgba(90,15,25,.22)}
+.btn.ghost{background:rgba(255,251,243,.9);color:var(--maroon);border-color:var(--gold);box-shadow:none}
+.btn.wa{background:linear-gradient(180deg,#25b05a,#1a8f47);border-color:#178a43;color:#fff}
+.btn[disabled]{opacity:.55;cursor:default}
+.btn svg{width:18px;height:18px;flex:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.card{background:rgba(255,251,243,.92);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 22px rgba(110,50,30,.1)}
+.muted{opacity:.72}
+.orn-div{display:block;width:180px;height:14px;margin:10px auto;color:var(--gold)}
+input,textarea,select{font:500 16px/1.4 var(--serif);color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

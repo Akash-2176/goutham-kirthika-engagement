@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Our Book of Blessings · Goutham &amp; Kiruthika</title>
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="stylesheet" href="../sub.css">
+<style>
+/*
+VOICE: keepsake — slow, generous, printed to last.
+IDEA: a bound A5 guest book, one blessing to a page.
+PICTURE: the portrait on the cover; each guest's photo on their own page.
+COLOUR and TYPE: cream pages with a double gold rule; Allura blessings, Playfair replies, Cinzel numbers.
+LAYOUT: A5 pages stacked on screen; prints one page per sheet.
+*/
+body{padding:0 0 60px}
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 16px;background:rgba(247,236,216,.95);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.bar h1{font:italic 400 20px/1.2 var(--display)}
+.bar small{display:block;font:500 14px/1.2 var(--serif);color:var(--ink);opacity:.75}
+.gate{display:grid;place-items:center;min-height:80dvh;padding:20px}
+.gate form{width:min(100%,320px);padding:24px;text-align:center}
+.gate input{width:100%;margin:14px 0 8px;padding:12px;border-radius:10px;border:1px solid var(--line);text-align:center;font-size:24px;letter-spacing:.5em}
+.perr{min-height:1.3em;color:#a3121f;font-weight:600}
+.pages{display:grid;justify-items:center;gap:22px;padding:22px 12px}
+.page{position:relative;width:min(94vw,148mm);aspect-ratio:148/210;container-type:inline-size;background:#fbf4e6 url(../a/paper.webp) 0 0/320px;box-shadow:0 10px 30px rgba(90,40,20,.18);overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page::before,.page::after{content:"";position:absolute;pointer-events:none;border:1px solid rgba(184,135,58,.85)}
+.page::before{inset:4cqw}.page::after{inset:5.4cqw;border-color:rgba(184,135,58,.45)}
+.in{position:absolute;inset:9cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.no{position:absolute;bottom:6.2cqw;left:0;right:0;text-align:center;font:500 2.6cqw/1 var(--serif);color:var(--gold)}
+.cover img{width:72cqw;mix-blend-mode:multiply;-webkit-mask:radial-gradient(ellipse 60% 62% at 50% 48%,#000 70%,transparent 100%);mask:radial-gradient(ellipse 60% 62% at 50% 48%,#000 70%,transparent 100%)}
+.cover .t{font:400 11cqw/1 Allura,cursive;color:var(--maroon);margin-top:2cqw}
+.cover .n{font:500 7.4cqw/1.08 var(--display);color:var(--maroon);margin-top:3cqw}
+.cover .n i{display:block;font:italic 400 5.6cqw/1.1 var(--display)}
+.cover .d{font:500 3.6cqw/1.4 var(--serif);margin-top:3cqw;white-space:pre-line}
+.intro p{font:italic 500 4.4cqw/1.55 var(--serif);max-width:90%}
+.intro .big{font:400 10cqw/1 Allura,cursive;color:var(--maroon);margin-bottom:4cqw;font-style:normal}
+.intro .c{margin-top:5cqw;font:600 3.4cqw/1.4 var(--serif);color:var(--maroon);font-style:normal}
+.wish .ph{width:66cqw;max-height:56cqw;object-fit:cover;border-radius:2cqw;border:1px solid var(--line);margin-bottom:4cqw}
+.wish .m{font:400 7.4cqw/1.25 Allura,cursive;color:var(--ink);overflow-wrap:anywhere;white-space:pre-wrap}
+.wish.long .m{font-size:5.6cqw}
+.wish.longer .m{font-size:4.6cqw}
+.wish .who{margin-top:4cqw;font:600 4.2cqw/1.2 var(--serif);color:var(--maroon)}
+.wish .when{margin-top:1cqw;font:500 2.9cqw/1.2 var(--serif);opacity:.75}
+.wish .voice{display:flex;align-items:center;gap:3cqw;margin-top:4cqw;text-align:left;font:500 3.2cqw/1.35 var(--serif)}
+.wish .voice .q{width:17cqw;height:17cqw;padding:1cqw;background:#fff;border:1px solid var(--line)}
+.wish .voice .q svg{display:block;width:100%;height:100%}
+.wish .rep{margin-top:4cqw;padding-top:3cqw;border-top:1px solid rgba(184,135,58,.45);width:80%}
+.wish .rep small{display:block;font:600 2.6cqw/1 var(--serif);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.wish .rep p{margin-top:1.6cqw;font:italic 400 4cqw/1.45 var(--display);color:var(--maroon);white-space:pre-wrap;overflow-wrap:anywhere}
+.wish .rx{font-size:5cqw;margin-top:2cqw}
+.end .big{font:400 11cqw/1 Allura,cursive;color:var(--maroon)}
+.end p{margin-top:3cqw;font:500 4cqw/1.5 var(--serif)}
+.end b{display:block;margin-top:3cqw;font:500 6cqw/1.1 var(--display);color:var(--maroon)}
+@media print{
+  @page{size:A5;margin:0}
+  body{background:none;padding:0}
+  .bar,.gate{display:none!important}
+  .pages{display:block;padding:0}
+  .page{width:148mm;height:210mm;aspect-ratio:auto;box-shadow:none;break-after:page;page-break-after:always}
+  .page:last-child{break-after:auto}
+}
+</style>
+</head>
+<body>
+<div class="bar"><h1>Our Book of Blessings<small id="sum">Updates with every new wish</small></h1><button class="btn" id="print" type="button" hidden>Save as PDF / Print</button></div>
+<section class="gate" id="gate" hidden>
+  <form class="card" id="gform"><h2 style="font-style:italic;font-weight:400">Enter your code</h2><input id="gpin" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="4-digit code"><p class="perr" id="perr" role="alert"></p><button class="btn" type="submit">Open the book</button></form>
+</section>
+<div class="pages" id="pages"></div>
+<script src="../js/qrcode.js"></script>
+<script src="../js/common.js"></script>
+<script>
+{
+const {RX,pub,el,who,rpc,qrSvg}=EZ;
+const $=id=>document.getElementById(id);
+let pin='';try{pin=sessionStorage.getItem('ezpin')||''}catch(e){}
+let lastSig='';
+$('print').onclick=()=>window.print();
+$('gform').onsubmit=e=>{e.preventDefault();pin=$('gpin').value.trim();load(true)};
+async function load(fromGate){
+  if(!pin){$('gate').hidden=false;return}
+  try{const r=await rpc('admin_list',{p_pin:pin});
+    if(r.error){$('gate').hidden=false;$('perr').textContent=r.error==='locked'?'Too many tries. Wait 15 minutes.':(fromGate?'That code is not right.':'');pin='';return}
+    try{sessionStorage.setItem('ezpin',pin)}catch(e){}
+    $('gate').hidden=true;$('print').hidden=false;
+    const list=(r.wishes||[]).filter(w=>w.approved).reverse();
+    const sig=list.map(w=>w.id+(w.reply||'')+(w.reaction||'')).join('|');
+    if(sig!==lastSig){lastSig=sig;render(list)}
+  }catch(e){$('sum').textContent='Could not load. Check your connection.'}
+}
+function page(cls){const p=el('section','page '+cls);const i=el('div','in');p.append(i);return [p,i]}
+function render(list){
+  const box=$('pages');box.textContent='';let n=0;
+  const add=(p)=>{n++;if(n>1)p.append(el('span','no',String(n)));box.append(p)};
+  let [p,i]=page('cover');
+  const im=el('img');im.src='../a/couple.webp';im.alt='Goutham and Kiruthika';
+  const nm=el('p','n','Goutham M');const amp=el('i','','&');nm.append(amp,'Kiruthika R');
+  i.append(im,el('p','t','Our Book of Blessings'),nm,el('p','d','Engagement · Monday, 14 December 2026\nShivaSakthi Mahal A/C, Ambathurai'));add(p);
+  [p,i]=page('intro');
+  i.append(el('p','big','With love'),el('p','','Every word in this book was written for us by the people we love. We will keep coming back to these pages.'),
+    el('p','c',`${list.length} ${list.length===1?'blessing':'blessings'}`));add(p);
+  list.forEach(w=>{
+    const [p,i]=page('wish');const msg=(w.message||'').trim();
+    if(msg.length>320)p.classList.add('longer');else if(msg.length>150)p.classList.add('long');
+    if(w.image_path){const ph=el('img','ph');ph.src=pub(w.image_path);ph.alt='Photo from '+who(w);if(msg.length>220)ph.style.maxHeight='34cqw';i.append(ph)}
+    if(msg)i.append(el('p','m',`“${msg}”`));
+    if(w.audio_path){const v=el('div','voice');const q=el('div','q');q.innerHTML=qrSvg(pub(w.audio_path),3);v.append(q,el('span','',msg?'Scan to hear their voice blessing':'A voice blessing — scan to listen'));i.append(v)}
+    i.append(el('p','who','— '+who(w)));
+    i.append(el('p','when',new Date(w.created_at).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Kolkata'})));
+    if(RX[w.reaction])i.append(el('p','rx',RX[w.reaction]));
+    if((w.reply||'').trim()){const r=el('div','rep');r.append(el('small','',`Our reply · ${w.reply_by||'Goutham & Kiruthika'}`),el('p','',w.reply.trim()));i.append(r)}
+    add(p);
+  });
+  [p,i]=page('end');i.append(el('p','big','Thank you'),el('p','','for every blessing, every word and every voice.'),el('b','','Goutham & Kiruthika'));add(p);
+  $('sum').textContent=`${list.length} ${list.length===1?'blessing':'blessings'} · ${n} pages · updates with every new wish`;
+}
+load();setInterval(()=>{if(pin&&!document.hidden)load()},60000);
+}
+</script>
+</body>
+</html>

@@ -192,6 +192,7 @@ h1,h2{font:italic 400 calc(var(--s)*10.2)/1.04 "Playfair Display",Georgia,serif;
 .bub{position:absolute;display:flex;align-items:center;gap:7px;max-width:42%;padding:7px 11px 7px 7px;border-radius:16px;border:1px solid rgba(184,135,58,.55);background:rgba(255,251,243,.93);box-shadow:0 6px 16px rgba(110,50,30,.14);color:var(--ink);font:500 13px/1.25 Num,"Cormorant Garamond",serif;text-align:left;cursor:pointer;animation:float var(--fd,9s) ease-in-out var(--fdl,0s) infinite alternate;opacity:0;transition:opacity .8s}
 .bub.in{opacity:1}
 .bub:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.bub .rx{position:absolute;right:-7px;top:-9px;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#fffaf0;border:1px solid rgba(184,135,58,.6);font-size:13px;line-height:1;box-shadow:0 2px 6px rgba(110,50,30,.18)}
 .bub .av{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--maroon);color:#fbefdc;font:500 14px/1 "Playfair Display",serif;overflow:hidden}
 .bub .av img{width:100%;height:100%;object-fit:cover}
 .bub .av svg{width:15px;height:15px}
@@ -232,13 +233,18 @@ h1,h2{font:italic 400 calc(var(--s)*10.2)/1.04 "Playfair Display",Georgia,serif;
 .recd audio{width:100%;height:36px}
 .pic img{max-width:100%;max-height:140px;border-radius:10px;border:1px solid rgba(184,135,58,.5)}
 .rm{border:0;background:none;padding:4px 0;min-height:32px;color:var(--maroon);text-decoration:underline;font:500 14px/1 Num,"Cormorant Garamond",serif;cursor:pointer}
-.snote{margin-top:14px;font-size:14px;opacity:.75;text-align:center}
+.tel{display:flex;align-items:stretch;border:1px solid rgba(184,135,58,.6);border-radius:10px;background:rgba(255,253,248,.95);overflow:hidden}
+.tel span{display:grid;place-items:center;padding:0 10px;border-right:1px solid rgba(184,135,58,.4);font:600 16px/1 Num,"Cormorant Garamond",serif;color:var(--maroon)}
+.sbox .tel input{border:0;border-radius:0;background:transparent}
+.sbox label.consent{display:flex;gap:8px;align-items:flex-start;margin:12px 2px 0;font:500 13px/1.35 Num,"Cormorant Garamond",serif;color:var(--ink);opacity:.8}
+.consent input{flex:none;width:16px;height:16px;margin-top:1px;accent-color:var(--maroon)}
 .err{min-height:1.2em;margin-top:6px;color:#a3121f;font-weight:600;font-size:15px}
 .send{width:100%;margin-top:6px;font-size:18px}
 .send[disabled]{opacity:.6}
 .vbox img{display:block;max-width:100%;max-height:46dvh;margin:0 auto 14px;border-radius:12px}
 .vmsg{font:400 26px/1.3 Allura,cursive;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
 .vbox audio{width:100%;margin-top:12px}
+.vrx{margin-top:8px;font:500 15px/1.3 Num,"Cormorant Garamond",serif;color:var(--maroon)}
 .vfrom{margin-top:12px;font:600 16px/1.2 Num,"Cormorant Garamond",serif;color:var(--maroon)}
 .allbtn{margin-top:12px;border:0;background:none;color:var(--maroon);text-decoration:underline;font:600 15px/1 Num,"Cormorant Garamond",serif;min-height:40px;cursor:pointer}
 .vlist{text-align:left;display:grid;gap:12px;margin-top:6px}
@@ -391,6 +397,8 @@ h1,h2{font:italic 400 calc(var(--s)*10.2)/1.04 "Playfair Display",Georgia,serif;
     <div class="shead"><h3>Your wish for the couple</h3><button type="button" class="x" data-close aria-label="Close">&times;</button></div>
     <label for="wName">Your name <span>(optional)</span></label>
     <input id="wName" maxlength="60" autocomplete="name" placeholder="e.g. Lakshmi Aunty, Chennai">
+    <label for="wPhone">Mobile number <span>(optional)</span></label>
+    <div class="tel"><span>+91</span><input id="wPhone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="14" placeholder="98765 43210"></div>
     <label for="wMsg">A line or two</label>
     <textarea id="wMsg" maxlength="600" rows="4" placeholder="Write your blessing…"></textarea>
     <div class="cnt"><span id="wCnt">0</span>/600</div>
@@ -407,9 +415,9 @@ h1,h2{font:italic 400 calc(var(--s)*10.2)/1.04 "Playfair Display",Georgia,serif;
         <div class="pic" id="pic" hidden><img id="picImg" alt="Your photo"><button type="button" class="rm" id="picDel">Remove</button></div>
       </div>
     </div>
-    <p class="snote">Your wish appears on this page for everyone with the link.</p>
     <p class="err" id="wErr" role="alert"></p>
     <button type="submit" class="btn send" id="sendBtn">Send wish</button>
+    <label class="consent"><input type="checkbox" id="wOk" checked> Goutham &amp; Kiruthika may reply to me on WhatsApp. Your wish shows on this page; your number stays private.</label>
   </form>
 </div>
 
@@ -420,6 +428,7 @@ h1,h2{font:italic 400 calc(var(--s)*10.2)/1.04 "Playfair Display",Georgia,serif;
     <p class="vmsg" id="vMsg"></p>
     <audio id="vAudio" controls preload="none" hidden></audio>
     <p class="vfrom">— <span id="vName"></span></p>
+    <p class="vrx" id="vRx" hidden></p>
     <button type="button" class="allbtn" id="vAll" hidden>See all wishes</button>
   </div>
 </div>
@@ -618,9 +627,10 @@ function closeModals(){sheet.hidden=true;viewer.hidden=true;$('vAudio').pause();
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeModals);
 [sheet,viewer].forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModals()}));
 const uid=()=>(crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)}));
+const RX={heart:'❤️',pray:'🙏',smile:'😊',tears:'🥹'};
 const MIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
 async function loadWishes(){
-  try{const r=await fetch(`${SB}/rest/v1/wishes?select=id,name,message,audio_path,image_path,created_at&order=created_at.desc&limit=200`,{headers:SBH});
+  try{const r=await fetch(`${SB}/rest/v1/wishes?select=id,name,message,audio_path,image_path,reaction,created_at&order=created_at.desc&limit=200`,{headers:SBH});
     if(!r.ok)throw new Error(r.status);wishes=await r.json()}catch(e){wishes=[]}
   renderWall()}
 const SLOTS=[[3,2],[49,8],[5,27],[50,32],[2,53],[47,58],[7,78],[49,82]];
@@ -636,7 +646,8 @@ function bubble(w,slot){
   const t=document.createElement('span');const nm=document.createElement('b');nm.textContent=(w.name||'').trim()||'A well-wisher';
   const tx=document.createElement('span');tx.className='bt';
   tx.textContent=(w.message||'').trim()||(w.audio_path?'Sent a voice message':'Shared a photo');
-  t.append(nm,tx);b.append(av,t);b.setAttribute('aria-label','Wish from '+nm.textContent);
+  t.append(nm,tx);b.append(av,t);
+  if(RX[w.reaction]){const r=document.createElement('span');r.className='rx';r.textContent=RX[w.reaction];r.title='The couple reacted';b.append(r)}b.setAttribute('aria-label','Wish from '+nm.textContent);
   b.onclick=()=>openWish(w);requestAnimationFrame(()=>requestAnimationFrame(()=>b.classList.add('in')));return b}
 function renderWall(){
   wall.textContent='';clearInterval(rotT);
@@ -655,11 +666,12 @@ function openWish(w){
   msg.hidden=!(w.message||'').trim();msg.textContent=(w.message||'').trim();
   au.hidden=!w.audio_path;if(w.audio_path)au.src=pub(w.audio_path);else au.removeAttribute('src');
   $('vName').textContent=(w.name||'').trim()||'A well-wisher';$('vName').parentElement.hidden=false;
+  const vr=$('vRx');vr.hidden=!RX[w.reaction];if(RX[w.reaction])vr.textContent=RX[w.reaction]+'  Goutham & Kiruthika reacted to this';
   $('vAll').hidden=wishes.length<2;viewer.hidden=false;if(w.audio_path)au.play().catch(()=>{});
 }
 function openAll(){
   const vb=viewer.querySelector('.vbox');vb.querySelector('.vlist')?.remove();
-  $('vImg').hidden=true;$('vAudio').hidden=true;$('vAudio').pause();$('vMsg').hidden=false;$('vMsg').textContent='All the wishes';$('vName').parentElement.hidden=true;$('vAll').hidden=true;
+  $('vImg').hidden=true;$('vRx').hidden=true;$('vAudio').hidden=true;$('vAudio').pause();$('vMsg').hidden=false;$('vMsg').textContent='All the wishes';$('vName').parentElement.hidden=true;$('vAll').hidden=true;
   const list=document.createElement('div');list.className='vlist';
   wishes.forEach(w=>{const b=document.createElement('button');b.type='button';const nm=document.createElement('b');nm.textContent=(w.name||'').trim()||'A well-wisher';
     const tx=document.createElement('span');tx.textContent=((w.message||'').trim()||'')+(w.audio_path?(w.message?' · ':'')+'voice note':'')+(w.image_path?' · photo':'');
@@ -700,20 +712,28 @@ form.onsubmit=async e=>{
   if(rec&&rec.state==='recording'){wErr.textContent='Stop the recording first.';return}
   const name=$('wName').value.trim().slice(0,60),message=wMsg.value.trim().slice(0,600);
   if(!message&&!recBlob&&!picBlob){wErr.textContent='Add a message, a voice note or a photo.';return}
+  {const ph=$('wPhone').value.replace(/\D/g,'');if(ph&&(ph.length<10||ph.length>13)){wErr.textContent='Please check the mobile number (10 digits).';return}}
   const btn=$('sendBtn');btn.disabled=true;btn.textContent='Sending…';
   try{
     const row={name:name||null,message:message||null,audio_path:null,image_path:null};
     if(recBlob){const t=recBlob.type in EXT?recBlob.type:'audio/webm';row.audio_path=`voice/${uid()}.${EXT[t]}`;await upload(row.audio_path,recBlob,t==='audio/x-m4a'?'audio/mp4':t)}
     if(picBlob){row.image_path=`photo/${uid()}.jpg`;await upload(row.image_path,picBlob,'image/jpeg')}
-    const r=await fetch(`${SB}/rest/v1/wishes`,{method:'POST',headers:{...SBH,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(row)});
-    if(!r.ok)throw new Error('save '+r.status);
-    wishes.unshift({...row,id:uid(),created_at:new Date().toISOString()});renderWall();
-    form.reset();$('wCnt').textContent='0';$('recDel').onclick();$('picDel').onclick();
+    const phone=$('wPhone').value.replace(/\D/g,'');
+    if(phone&&(phone.length<10||phone.length>13)){throw new Error('phone')}
+    const r=await fetch(`${SB}/rest/v1/rpc/submit_wish`,{method:'POST',headers:{...SBH,'Content-Type':'application/json'},
+      body:JSON.stringify({p_name:row.name,p_message:row.message,p_audio_path:row.audio_path,p_image_path:row.image_path,p_phone:phone||null,p_wa_ok:$('wOk').checked})});
+    if(!r.ok)throw new Error('save '+r.status);const res=await r.json();if(res&&res.error)throw new Error(res.error);
+    wishes.unshift({...row,id:res.id||uid(),reaction:null,created_at:new Date().toISOString()});renderWall();
+    form.reset();$('wOk').checked=true;$('wCnt').textContent='0';$('recDel').onclick();$('picDel').onclick();
     sheet.hidden=true;$('wcount').prepend('Thank you! ');
-  }catch(err){wErr.textContent='Could not send right now. Please check your connection and try again.'}
+  }catch(err){wErr.textContent=err.message==='phone'?'Please check the mobile number (10 digits).':err.message==='too_many'?'Too many wishes from this connection. Please try again later.':'Could not send right now. Please check your connection and try again.'}
   btn.disabled=false;btn.textContent='Send wish';
 };
 loadWishes();
+/* direct link from the venue QR / return-gift card: ?wish opens the wish form straight away */
+if(new URLSearchParams(location.search).has('wish')){
+  setTimeout(()=>{pgs[0].classList.remove('intro');go(pgs.indexOf(pw));setTimeout(()=>{$('wishBtn').click()},1100)},250);
+}
 $('open').onclick=openEnv;$('seal').onclick=openEnv;
 if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission!=='function')setTimeout(()=>enableGyro(),0);
 /* wheel */

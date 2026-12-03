@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#7d1626">
+<title>For Goutham &amp; Kiruthika · Wishes</title>
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="stylesheet" href="../sub.css">
+<style>
+/*
+VOICE: private, warm, practical — the couple's own inbox of blessings.
+IDEA: a keepsake letter box; each wish is a card they answer by hand.
+PICTURE: the wishes themselves, with photos and voice notes inline.
+COLOUR and TYPE: same paper, maroon and gold as the invite; Playfair headings, Cormorant text.
+LAYOUT: one calm column on phones, two columns on wide screens.
+*/
+.lock{min-height:100dvh;display:grid;place-items:center;padding:24px}
+.lockbox{width:min(100%,340px);text-align:center;padding:28px 22px}
+.lockbox h1{font-size:28px;font-style:italic;font-weight:400}
+.lockbox p{margin-top:6px}
+.dots{display:flex;justify-content:center;gap:16px;margin:22px 0 8px}
+.dots i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--maroon);transition:background .15s}
+.dots i.on{background:var(--maroon)}
+.lockbox.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.perr{min-height:1.4em;color:#a3121f;font-weight:600;font-size:15px}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px}
+.pad button{height:62px;border-radius:50%;width:62px;justify-self:center;border:1px solid var(--line);background:rgba(255,251,243,.95);font:500 26px/1 var(--serif);color:var(--maroon);cursor:pointer}
+.pad button:active{background:#f1e2c6}
+.pad .blank{visibility:hidden}
+.pad .del{font-size:15px}
+
+header{position:sticky;top:0;z-index:5;padding:14px max(16px,env(safe-area-inset-left)) 10px;background:rgba(247,236,216,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:1100px;margin:0 auto}
+.top h1{font-size:22px;font-style:italic;font-weight:400}
+.top small{display:block;font:500 14px/1.2 var(--serif);color:var(--ink);opacity:.75;font-style:normal}
+.links{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.links a,.links button{min-height:36px;padding:0 12px;font-size:14px}
+@media(max-width:600px){.top{flex-wrap:wrap}.links{width:100%;justify-content:flex-start}}
+.stats{display:flex;gap:8px;flex-wrap:wrap;max-width:1100px;margin:10px auto 0}
+.chip{min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,251,243,.9);color:var(--maroon);font:600 14px/1 var(--serif);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--maroon);color:#fbefdc;border-color:var(--maroon)}
+main{max-width:1100px;margin:0 auto;padding:16px max(14px,env(safe-area-inset-left)) 60px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){main{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
+.empty{grid-column:1/-1;text-align:center;padding:40px 10px}
+.empty .script{font-size:34px;color:var(--maroon)}
+.w{padding:16px;position:relative}
+.w.new{border-color:var(--gold);box-shadow:0 0 0 2px rgba(184,135,58,.25),0 8px 22px rgba(110,50,30,.1)}
+.w.hiddenw{opacity:.6}
+.wh{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.wh b{font:500 19px/1.2 var(--display);color:var(--maroon)}
+.wh time{font-size:13px;opacity:.7;white-space:nowrap}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.tag{font:600 12px/1 var(--serif);padding:5px 8px;border-radius:999px;background:rgba(184,135,58,.14);color:var(--ink)}
+.tag.newt{background:var(--maroon);color:#fbefdc}
+.tag.sent{background:#d9f2e2;color:#145c31}
+.msg{margin-top:10px;font:400 25px/1.3 Allura,cursive;white-space:pre-wrap;overflow-wrap:anywhere}
+.w img.ph{display:block;width:100%;max-height:300px;object-fit:cover;border-radius:12px;margin-top:10px;cursor:zoom-in;border:1px solid var(--line)}
+.w audio{width:100%;margin-top:10px}
+.rx{display:flex;gap:8px;margin-top:12px}
+.rx button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fffaf0;font-size:20px;line-height:1;cursor:pointer;filter:grayscale(.6);opacity:.8}
+.rx button[aria-pressed=true]{filter:none;opacity:1;border-color:var(--maroon);box-shadow:0 0 0 2px rgba(125,22,38,.2)}
+.rep{margin-top:12px}
+.rep textarea{width:100%;min-height:78px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#fffdf8;resize:vertical}
+.by{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;align-items:center;font-size:14px}
+.by .chip{min-height:32px;font-size:13px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.acts .btn{min-height:42px;font-size:15px;padding:0 16px}
+.saved{font-size:13px;color:#145c31;font-weight:600}
+.nowa{font-size:13px;opacity:.7}
+.hide{margin-left:auto;border:0;background:none;color:var(--maroon);text-decoration:underline;font:600 14px/1 var(--serif);min-height:40px;cursor:pointer}
+.big{position:fixed;inset:0;z-index:50;background:rgba(30,6,10,.85);display:grid;place-items:center;padding:16px}
+.big img{max-width:100%;max-height:90dvh;border-radius:10px}
+.toast{position:fixed;left:50%;bottom:20px;translate:-50% 0;z-index:60;background:var(--maroon);color:#fbefdc;padding:10px 16px;border-radius:999px;font-weight:600;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+</style>
+</head>
+<body>
+
+<section class="lock" id="lock">
+  <div class="lockbox card" id="lockbox">
+    <h1>For Goutham &amp; Kiruthika</h1>
+    <p class="muted">Enter your 4-digit code</p>
+    <div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <p class="perr" id="perr" role="alert"></p>
+    <div class="pad" id="pad"></div>
+  </div>
+</section>
+
+<div id="app" hidden>
+  <header>
+    <div class="top">
+      <h1>Your blessings<small id="sum"></small></h1>
+      <div class="links">
+        <a class="btn ghost" href="../wall/" target="_blank" rel="noopener">Venue wall</a>
+        <a class="btn ghost" href="../book/" target="_blank" rel="noopener">Memory book</a>
+        <button class="btn ghost" id="refresh" type="button">Refresh</button>
+      </div>
+    </div>
+    <div class="stats" id="filters" role="group" aria-label="Filter wishes"></div>
+  </header>
+  <main id="list"></main>
+</div>
+
+<div class="big" id="big" hidden><img id="bigImg" alt=""></div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="../js/common.js"></script>
+<script>
+{
+const {SITE,RX,pub,rpc,el,who,when}=EZ;
+const $=id=>document.getElementById(id);
+let pin='',wishes=[],filter='all';
+try{pin=sessionStorage.getItem('ezpin')||''}catch(e){}
+
+/* ---------- PIN pad ---------- */
+const pad=$('pad'),dots=[...$('dots').children];
+['1','2','3','4','5','6','7','8','9','','0','del'].forEach(k=>{const b=el('button',k===''?'blank':k==='del'?'del':'',k==='del'?'Delete':k);b.type='button';
+  if(k==='del')b.setAttribute('aria-label','Delete');b.onclick=()=>press(k);pad.append(b)});
+let typed='';
+const paint=()=>dots.forEach((d,i)=>d.classList.toggle('on',i<typed.length));
+addEventListener('keydown',e=>{if($('lock').hidden)return;if(/^\d$/.test(e.key))press(e.key);else if(e.key==='Backspace')press('del')});
+async function press(k){
+  if(k==='del'){typed=typed.slice(0,-1);paint();return}
+  if(typed.length>=4)return;typed+=k;paint();
+  if(typed.length===4){const tryPin=typed;$('perr').textContent='';
+    try{const st=await rpc('admin_login',{p_pin:tryPin});
+      if(st==='ok'){pin=tryPin;try{sessionStorage.setItem('ezpin',pin)}catch(e){}open()}
+      else{$('perr').textContent=st==='locked'?'Too many tries. Wait 15 minutes.':'That code is not right.';
+        $('lockbox').classList.remove('shake');void $('lockbox').offsetWidth;$('lockbox').classList.add('shake');typed='';paint()}
+    }catch(e){$('perr').textContent='No connection. Try again.';typed='';paint()}}
+}
+
+/* ---------- data ---------- */
+async function load(){
+  try{const r=await rpc('admin_list',{p_pin:pin});
+    if(r.error){pin='';try{sessionStorage.removeItem('ezpin')}catch(e){}$('app').hidden=true;$('lock').hidden=false;$('perr').textContent=r.error==='locked'?'Too many tries. Wait 15 minutes.':'Please enter your code again.';return}
+    wishes=r.wishes||[];render()}catch(e){toast('Could not load. Check your connection.')}
+}
+function open(){$('lock').hidden=true;$('app').hidden=false;load()}
+$('refresh').onclick=load;
+addEventListener('visibilitychange',()=>{if(!document.hidden&&pin)load()});
+
+const isNew=w=>!w.reply&&!w.reaction;
+const FILTERS=[['all','All'],['new','Not answered'],['voice','Voice notes'],['photo','Photos'],['sent','Sent on WhatsApp'],['hidden','Hidden']];
+function renderFilters(){
+  const f=$('filters');f.textContent='';
+  const count={all:wishes.length,new:wishes.filter(isNew).length,voice:wishes.filter(w=>w.audio_path).length,photo:wishes.filter(w=>w.image_path).length,sent:wishes.filter(w=>w.wa_sent_at).length,hidden:wishes.filter(w=>!w.approved).length};
+  FILTERS.forEach(([k,l])=>{const b=el('button','chip',`${l} · ${count[k]}`);b.type='button';b.setAttribute('aria-pressed',filter===k);b.onclick=()=>{filter=k;render()};f.append(b)});
+  $('sum').textContent=`${wishes.length} ${wishes.length===1?'wish':'wishes'} · ${count.new} waiting for you`;
+}
+function render(){
+  renderFilters();
+  const list=$('list');list.textContent='';
+  const pick=wishes.filter(w=>filter==='all'?true:filter==='new'?isNew(w):filter==='voice'?w.audio_path:filter==='photo'?w.image_path:filter==='sent'?w.wa_sent_at:!w.approved);
+  if(!pick.length){const e=el('div','empty');e.append(el('p','script',wishes.length?'Nothing here':'No wishes yet'),el('p','muted',wishes.length?'Try another filter.':'Wishes from family and friends will appear here.'));list.append(e);return}
+  pick.forEach(w=>list.append(card(w)));
+}
+
+/* ---------- WhatsApp text ---------- */
+function waText(w,reply,by){
+  const first=(w.name||'').trim();
+  const lines=[`Dear ${first||'friend'},`,'',`Thank you so much for your wishes for our engagement 🙏`];
+  if((w.message||'').trim())lines.push('',`You wrote:`,`“${w.message.trim()}”`);
+  else if(w.audio_path)lines.push('','Your voice message made our day.');
+  else if(w.image_path)lines.push('','Thank you for the lovely photo.');
+  if(reply.trim())lines.push('',reply.trim());
+  lines.push('','With love,',by||'Goutham & Kiruthika');
+  if(w.thanks_token)lines.push('',`A little thank-you note for you: ${SITE}thanks/?t=${w.thanks_token}`);
+  return lines.join('\n');
+}
+
+/* ---------- one wish ---------- */
+function card(w){
+  const c=el('article','w card'+(isNew(w)?' new':'')+(w.approved?'':' hiddenw'));
+  const h=el('div','wh');h.append(el('b','',who(w)),el('time','',when(w.created_at)));c.append(h);
+  const tags=el('div','tags');
+  if(isNew(w))tags.append(el('span','tag newt','New'));
+  if(w.phone)tags.append(el('span','tag','📱 +'+w.phone));
+  if(w.wa_sent_at)tags.append(el('span','tag sent','Sent on WhatsApp ✓'));
+  if(!w.approved)tags.append(el('span','tag','Hidden from the wall'));
+  if(tags.children.length)c.append(tags);
+  if((w.message||'').trim())c.append(el('p','msg',w.message.trim()));
+  if(w.image_path){const im=el('img','ph');im.src=pub(w.image_path);im.alt='Photo from '+who(w);im.loading='lazy';im.onclick=()=>{$('bigImg').src=im.src;$('big').hidden=false};c.append(im)}
+  if(w.audio_path){const a=el('audio');a.controls=true;a.preload='none';a.src=pub(w.audio_path);c.append(a)}
+
+  let reaction=w.reaction||'',by=w.reply_by||'Goutham & Kiruthika';
+  const rx=el('div','rx');rx.setAttribute('role','group');rx.setAttribute('aria-label','React');
+  Object.entries(RX).forEach(([k,e])=>{const b=el('button','',e);b.type='button';b.setAttribute('aria-pressed',reaction===k);b.setAttribute('aria-label','React '+k);
+    b.onclick=()=>{reaction=reaction===k?'':k;[...rx.children].forEach(x=>x.setAttribute('aria-pressed',x===b&&reaction===k));save(false)};rx.append(b)});
+  c.append(rx);
+
+  const rep=el('div','rep');const ta=el('textarea');ta.placeholder='Write your reply…';ta.maxLength=1000;ta.value=w.reply||'';ta.setAttribute('aria-label','Reply to '+who(w));rep.append(ta);
+  const byRow=el('div','by');byRow.append(el('span','muted','Reply from'));
+  ['Goutham','Kiruthika','Goutham & Kiruthika'].forEach(n=>{const b=el('button','chip',n==='Goutham & Kiruthika'?'Both':n);b.type='button';b.setAttribute('aria-pressed',by===n);
+    b.onclick=()=>{by=n;[...byRow.querySelectorAll('.chip')].forEach(x=>x.setAttribute('aria-pressed',x===b));updWa()};byRow.append(b)});
+  rep.append(byRow);c.append(rep);
+
+  const acts=el('div','acts');
+  const sv=el('button','btn ghost','Save reply');sv.type='button';
+  const ok=el('span','saved');
+  sv.onclick=()=>save(false);
+  acts.append(sv);
+  let wa=null;
+  if(w.phone&&w.wa_ok!==false){
+    wa=el('a','btn wa');wa.target='_blank';wa.rel='noopener';
+    wa.innerHTML='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.4-.3Z"/></svg><span>Send on WhatsApp</span>';
+    wa.onclick=()=>{save(true,true)};acts.append(wa);
+  }else acts.append(el('span','nowa',w.phone?'Guest did not want a WhatsApp reply':'No number given'));
+  const hd=el('button','hide',w.approved?'Hide from wall':'Show on wall');hd.type='button';
+  hd.onclick=()=>{w.approved=!w.approved;save(false).then(render)};
+  acts.append(ok,hd);c.append(acts);
+
+  function updWa(){if(wa)wa.href=`https://wa.me/${w.phone}?text=${encodeURIComponent(waText(w,ta.value,by))}`}
+  ta.addEventListener('input',()=>{updWa();ok.textContent=''});updWa();
+
+  async function save(markSent,keep){
+    const body={p_pin:pin,p_id:w.id,p_reaction:reaction,p_reply:ta.value,p_reply_by:by,p_approved:w.approved,p_mark_sent:!!markSent};
+    try{
+      const r=await fetch(`${EZ.SB}/rest/v1/rpc/admin_save`,{method:'POST',keepalive:!!keep,headers:{...EZ.H,'Content-Type':'application/json'},body:JSON.stringify(body)});
+      const j=await r.json();if(j&&j.error){toast(j.error==='locked'?'Locked for 15 minutes.':'Please log in again.');return}
+      w.reaction=reaction||null;w.reply=ta.value.trim()||null;w.reply_by=w.reply?by:null;if(j){w.thanks_token=j.thanks_token;if(j.wa_sent_at)w.wa_sent_at=j.wa_sent_at}
+      ok.textContent='Saved ✓';c.classList.toggle('new',isNew(w));renderFilters();updWa();
+      if(markSent){const t=c.querySelector('.tags')||el('div','tags');if(!t.querySelector('.sent'))t.append(el('span','tag sent','Sent on WhatsApp ✓'));if(!t.parentNode)h.after(t)}
+    }catch(e){toast('Not saved. Check your connection.')}
+  }
+  return c;
+}
+$('big').onclick=()=>$('big').hidden=true;
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2600)}
+
+if(pin){open()}
+}
+</script>
+</body>
+</html>
