@@ -42,6 +42,9 @@ LAYOUT: one phone-shaped sheet; full-bleed on mobile, centred on a silk backdrop
 @font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:600;font-display:swap;src:url(f/cormorant-garamond-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:500 600;font-display:swap;src:url(f/cormorant-garamond-latin-500-italic.woff2) format("woff2")}
 @font-face{font-family:Allura;font-style:normal;font-weight:400;font-display:swap;src:url(f/allura-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Num;font-style:normal;font-weight:400 500;font-display:swap;src:url(f/cinzel-latin-500-normal.woff2) format("woff2");unicode-range:U+0030-0039,U+003A;size-adjust:88%}
+@font-face{font-family:Num;font-style:normal;font-weight:600 700;font-display:swap;src:url(f/cinzel-latin-600-normal.woff2) format("woff2");unicode-range:U+0030-0039,U+003A;size-adjust:88%}
+@font-face{font-family:Num;font-style:italic;font-weight:400 600;font-display:swap;src:url(f/cinzel-latin-500-normal.woff2) format("woff2");unicode-range:U+0030-0039,U+003A;size-adjust:88%}
 @property --p{syntax:'<number>';inherits:true;initial-value:1}
 :root{color-scheme:light;--maroon:#7d1626;--maroon2:#94202f;--gold:#b8873a;--gold2:#d9b066;--ink:#4b2e22;--cream:#f7ecd8;--mx:0;--my:0}
 *{box-sizing:border-box;min-width:0;margin:0}
@@ -49,7 +52,7 @@ html,body{height:100%;overscroll-behavior:none}
 html{position:fixed;inset:0;overflow:hidden}
 img{-webkit-user-drag:none;-webkit-touch-callout:none;pointer-events:none}
 button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-body{background:#3a0c14 radial-gradient(120% 80% at 50% 30%,#6b1422 0%,#3a0c14 55%,#22060b 100%);color:var(--ink);font:500 16px/1.45 "Cormorant Garamond",Georgia,serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+body{background:#3a0c14 radial-gradient(120% 80% at 50% 30%,#6b1422 0%,#3a0c14 55%,#22060b 100%);color:var(--ink);font:500 16px/1.45 Num,"Cormorant Garamond",Georgia,serif;overflow:hidden;-webkit-font-smoothing:antialiased}
 .stage{position:relative;background:var(--cream) url(a/paper.webp) 0 0/320px;height:100dvh;width:min(100vw,max(360px,54dvh));margin:0 auto;overflow:hidden;container-type:size;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 0 80px rgba(0,0,0,.55)}
 .pg{--s:min(1cqw,.47cqh);position:absolute;inset:0;overflow:hidden;
   background:radial-gradient(90% 60% at 50% 42%,rgba(255,250,240,.75),rgba(255,250,240,0) 70%),radial-gradient(140% 90% at 50% 50%,rgba(0,0,0,0) 55%,rgba(150,105,50,.22) 100%),url(a/paper.webp) 0 0/320px;background-color:var(--cream);
@@ -68,17 +71,17 @@ body{background:#3a0c14 radial-gradient(120% 80% at 50% 30%,#6b1422 0%,#3a0c14 5
 .div{width:calc(var(--s)*44);height:calc(var(--s)*3.4);color:var(--gold)}
 .div.w{width:calc(var(--s)*62)}
 h1,h2{font:italic 400 calc(var(--s)*10.2)/1.04 "Playfair Display",Georgia,serif;color:var(--maroon);text-wrap:balance;letter-spacing:.005em}
-.lead{font:italic 500 calc(var(--s)*5.1)/1.3 "Cormorant Garamond",serif;color:var(--ink)}
+.lead{font:italic 500 calc(var(--s)*5.1)/1.3 Num,"Cormorant Garamond",serif;color:var(--ink)}
 .names{font:500 calc(var(--s)*11.6)/1.02 "Playfair Display",serif;color:var(--maroon)}
 .names i{display:block;font:italic 500 calc(var(--s)*9)/1 "Playfair Display",serif;margin:calc(var(--s)*.6) 0}
-.caps{font:600 calc(var(--s)*3.3)/1 "Cormorant Garamond",serif;letter-spacing:.24em;color:var(--ink);text-transform:uppercase}
+.caps{font:600 calc(var(--s)*3.3)/1 Num,"Cormorant Garamond",serif;letter-spacing:.24em;color:var(--ink);text-transform:uppercase}
 .script{font:400 calc(var(--s)*9.4)/1.08 Allura,cursive;color:var(--maroon)}
-.btn{display:inline-flex;align-items:center;gap:calc(var(--s)*3);justify-content:center;min-height:44px;padding:calc(var(--s)*3.4) calc(var(--s)*12);border-radius:999px;background:linear-gradient(180deg,var(--maroon2),var(--maroon));color:#fbefdc;font:500 calc(var(--s)*5.2)/1 "Cormorant Garamond",serif;border:1px solid #c79a55;box-shadow:0 0 0 calc(var(--s)*.9) rgba(247,236,216,.9),0 0 0 calc(var(--s)*1.2) rgba(184,135,58,.6),0 8px 18px rgba(90,15,25,.35);cursor:pointer;text-decoration:none;letter-spacing:.02em}
+.btn{display:inline-flex;align-items:center;gap:calc(var(--s)*3);justify-content:center;min-height:44px;padding:calc(var(--s)*3.4) calc(var(--s)*12);border-radius:999px;background:linear-gradient(180deg,var(--maroon2),var(--maroon));color:#fbefdc;font:500 calc(var(--s)*5.2)/1 Num,"Cormorant Garamond",serif;border:1px solid #c79a55;box-shadow:0 0 0 calc(var(--s)*.9) rgba(247,236,216,.9),0 0 0 calc(var(--s)*1.2) rgba(184,135,58,.6),0 8px 18px rgba(90,15,25,.35);cursor:pointer;text-decoration:none;letter-spacing:.02em}
 .btn svg{width:calc(var(--s)*5);height:calc(var(--s)*5)}
 .btn:focus-visible,.obtn:focus-visible,.lnk:focus-visible,.dots button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
-.obtn{display:inline-flex;align-items:center;justify-content:center;gap:calc(var(--s)*3);min-height:44px;width:calc(var(--s)*70);padding:calc(var(--s)*3) 0;border-radius:999px;border:1.5px solid var(--gold);color:var(--maroon);font:600 calc(var(--s)*5)/1 "Cormorant Garamond",serif;text-decoration:none;background:rgba(255,250,240,.35)}
+.obtn{display:inline-flex;align-items:center;justify-content:center;gap:calc(var(--s)*3);min-height:44px;width:calc(var(--s)*70);padding:calc(var(--s)*3) 0;border-radius:999px;border:1.5px solid var(--gold);color:var(--maroon);font:600 calc(var(--s)*5)/1 Num,"Cormorant Garamond",serif;text-decoration:none;background:rgba(255,250,240,.35)}
 .obtn svg{width:calc(var(--s)*5);height:calc(var(--s)*5)}
-.lnk{display:inline-flex;align-items:center;gap:calc(var(--s)*2.6);min-height:44px;color:var(--maroon);font:600 calc(var(--s)*4.6)/1 "Cormorant Garamond",serif;text-decoration:none;border-bottom:1px solid rgba(184,135,58,.5);padding:0 calc(var(--s)*2)}
+.lnk{display:inline-flex;align-items:center;gap:calc(var(--s)*2.6);min-height:44px;color:var(--maroon);font:600 calc(var(--s)*4.6)/1 Num,"Cormorant Garamond",serif;text-decoration:none;border-bottom:1px solid rgba(184,135,58,.5);padding:0 calc(var(--s)*2)}
 .lnk svg{width:calc(var(--s)*5.6);height:calc(var(--s)*5.6);color:var(--gold)}
 /* decorations */
 .swing{transform-origin:50% 0;animation:swing 4.6s ease-in-out infinite alternate}
@@ -95,7 +98,7 @@ h1,h2{font:italic 400 calc(var(--s)*10.2)/1.04 "Playfair Display",Georgia,serif;
 .lin{position:absolute;inset:calc(var(--s)*4.5);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--s)*1.5);text-align:center}
 .lin .emb{width:calc(var(--s)*6);height:calc(var(--s)*6)}
 .lname{font:400 calc(var(--s)*8.4)/1 Allura,cursive;color:var(--maroon)}
-.lsub{font:italic 500 calc(var(--s)*3.4)/1.25 "Cormorant Garamond",serif;color:var(--ink)}
+.lsub{font:italic 500 calc(var(--s)*3.4)/1.25 Num,"Cormorant Garamond",serif;color:var(--ink)}
 .pocket{inset:0;width:100%;height:100%;z-index:4}
 .flap{inset:0;z-index:5;transform-origin:50% 6%;transform-style:preserve-3d}
 .flap img{width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
@@ -134,20 +137,32 @@ h1,h2{font:italic 400 calc(var(--s)*10.2)/1.04 "Playfair Display",Georgia,serif;
 .cpl{width:calc(var(--s)*74);margin-top:calc(var(--s)*3)}
 .cpl img{-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(transparent,#000 5%,#000 88%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent) intersect,linear-gradient(transparent,#000 5%,#000 88%,transparent)}
 /* page 3 */
-.p2 .col{padding-top:calc(var(--s)*16)}
-.row{display:flex;align-items:center;gap:calc(var(--s)*5);text-align:left;font:500 calc(var(--s)*5.5)/1.22 "Cormorant Garamond",serif;color:var(--ink)}
+.p2 .col{padding-top:calc(var(--s)*14)}
+.row{display:flex;align-items:center;gap:calc(var(--s)*5);text-align:left;font:500 calc(var(--s)*5.5)/1.22 Num,"Cormorant Garamond",serif;color:var(--ink)}
 .row svg{flex:none;width:calc(var(--s)*7);height:calc(var(--s)*7);color:var(--gold)}
 .row b{font-weight:600}
 .facts{display:grid;gap:calc(var(--s)*4.5);margin:calc(var(--s)*5) 0}
-.mdp{width:calc(var(--s)*78);margin:calc(var(--s)*2) 0 calc(var(--s)*1)}
+.mdp{width:calc(var(--s)*62);margin:calc(var(--s)*1) 0 calc(var(--s)*-1)}
+.vcard{display:flex;align-items:center;gap:calc(var(--s)*4);width:calc(var(--s)*84);padding:calc(var(--s)*3.6) calc(var(--s)*4.5);border-radius:calc(var(--s)*4);background:rgba(255,251,243,.92);border:1px solid rgba(184,135,58,.7);box-shadow:0 0 0 calc(var(--s)*1) rgba(255,251,243,.8),0 0 0 calc(var(--s)*1.3) rgba(184,135,58,.35),0 10px 24px rgba(110,40,30,.16);text-align:left;text-decoration:none;color:var(--ink)}
+.vpin{position:relative;flex:none;display:grid;place-items:center;width:calc(var(--s)*12);height:calc(var(--s)*12);border-radius:50%;background:var(--maroon);color:#fbefdc}
+.vpin svg{width:56%;height:56%}
+.vpin::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 0 rgba(125,22,38,.45);animation:vping 2.2s ease-out infinite}
+@keyframes vping{70%,100%{box-shadow:0 0 0 calc(var(--s)*4) rgba(125,22,38,0)}}
+.vtxt{display:flex;flex-direction:column;min-width:0}
+.vlab{font:600 calc(var(--s)*2.9)/1 Num,"Cormorant Garamond",serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:calc(var(--s)*1.2)}
+.vtxt b{font:500 calc(var(--s)*6)/1.1 "Playfair Display",serif;color:var(--maroon)}
+.vtxt small{font:500 calc(var(--s)*4.3)/1.3 Num,"Cormorant Garamond",serif;margin-top:calc(var(--s)*1)}
+.dbtn{display:inline-flex;align-items:center;justify-content:center;gap:calc(var(--s)*3);min-height:44px;width:calc(var(--s)*84);padding:calc(var(--s)*3.2) 0;border-radius:999px;background:linear-gradient(180deg,var(--maroon2),var(--maroon));color:#fbefdc;border:1px solid #c79a55;font:600 calc(var(--s)*5)/1 Num,"Cormorant Garamond",serif;letter-spacing:.03em;text-decoration:none;box-shadow:0 6px 14px rgba(90,15,25,.28)}
+.dbtn svg{width:calc(var(--s)*5);height:calc(var(--s)*5)}
+.dbtn:focus-visible,.vcard:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 .venue{align-items:flex-start;width:calc(var(--s)*74)}
 .venue small{display:block;font-size:.84em;font-weight:500}
 /* page 4 */
 .p3 .col{padding-top:calc(var(--s)*24)}
 .cd{display:grid;grid-template-columns:repeat(4,calc(var(--s)*19));gap:calc(var(--s)*2.4);margin-top:calc(var(--s)*6)}
 .cd div{border:1px solid rgba(184,135,58,.6);border-radius:calc(var(--s)*2.4);padding:calc(var(--s)*2.6) 0 calc(var(--s)*2.2);background:rgba(255,251,243,.55);box-shadow:inset 0 0 0 calc(var(--s)*.7) rgba(255,251,243,.6)}
-.cd b{display:block;font:500 calc(var(--s)*7.4)/1.05 "Playfair Display",serif;color:var(--maroon);font-variant-numeric:tabular-nums}
-.cd span{font:500 calc(var(--s)*3.4)/1 "Cormorant Garamond",serif;color:var(--ink)}
+.cd b{display:block;font:500 calc(var(--s)*7)/1.1 Num,"Playfair Display",serif;color:var(--maroon);font-variant-numeric:tabular-nums}
+.cd span{font:500 calc(var(--s)*3.4)/1 Num,"Cormorant Garamond",serif;color:var(--ink)}
 .note{width:calc(var(--s)*80);margin-top:calc(var(--s)*9);rotate:-4deg}
 .note p{position:absolute;inset:16% 12% 18% 14%;display:flex;align-items:center;justify-content:center;font:400 calc(var(--s)*10.4)/1.12 Allura,cursive;color:var(--ink);text-align:left}
 .done{grid-column:1/-1;font:italic 500 calc(var(--s)*7)/1.2 "Playfair Display",serif;color:var(--maroon);border:0!important;background:none!important;box-shadow:none!important}
@@ -160,9 +175,9 @@ h1,h2{font:italic 400 calc(var(--s)*10.2)/1.04 "Playfair Display",Georgia,serif;
 .dots button{width:28px;height:28px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0}
 .dots button::before{content:"";width:7px;height:7px;border-radius:50%;border:1px solid var(--gold);background:transparent;transition:.4s}
 .dots button[aria-current=true]::before{background:var(--maroon);border-color:var(--maroon);transform:scale(1.35)}
-.hint{position:absolute;left:50%;bottom:max(6px,env(safe-area-inset-bottom));translate:-50% 0;z-index:45;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:120px;min-height:44px;justify-content:flex-end;padding:0 0 4px;border:0;background:none;cursor:pointer;font:600 11px/1 "Cormorant Garamond",serif;letter-spacing:.2em;text-transform:uppercase;color:var(--maroon);text-shadow:0 0 6px rgba(255,248,235,.95);transition:opacity .6s 1.6s}
+.hint{position:absolute;left:50%;bottom:max(6px,env(safe-area-inset-bottom));translate:-50% 0;z-index:45;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:120px;min-height:44px;justify-content:flex-end;padding:0 0 4px;border:0;background:none;cursor:pointer;font:600 11px/1 Num,"Cormorant Garamond",serif;letter-spacing:.2em;text-transform:uppercase;color:var(--maroon);text-shadow:0 0 6px rgba(255,248,235,.95);transition:opacity .6s 1.6s}
 .hint.off{transition:opacity .25s}
-.again{position:absolute;left:50%;bottom:max(14px,calc(env(safe-area-inset-bottom) + 8px));translate:-50% 0;z-index:45;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 18px;border-radius:999px;border:1px solid rgba(217,176,102,.8);background:rgba(125,22,38,.88);color:#fbefdc;font:600 14px/1 "Cormorant Garamond",serif;letter-spacing:.06em;cursor:pointer;transition:opacity .6s 1.2s}
+.again{position:absolute;left:50%;bottom:max(14px,calc(env(safe-area-inset-bottom) + 8px));translate:-50% 0;z-index:45;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 18px;border-radius:999px;border:1px solid rgba(217,176,102,.8);background:rgba(125,22,38,.88);color:#fbefdc;font:600 14px/1 Num,"Cormorant Garamond",serif;letter-spacing:.06em;cursor:pointer;transition:opacity .6s 1.2s}
 .again.off{transition:opacity .2s}
 .again svg{width:16px;height:16px}
 .hint svg{width:18px;height:18px;animation:bob 1.6s ease-in-out infinite}
@@ -170,6 +185,64 @@ h1,h2{font:italic 400 calc(var(--s)*10.2)/1.04 "Playfair Display",Georgia,serif;
 .off{opacity:0!important;pointer-events:none}
 .fam{display:block;font:italic 400 calc(var(--s)*6.2)/1.2 "Playfair Display",serif;margin-top:calc(var(--s)*2.2)}
 .love{font:italic 400 calc(var(--s)*6)/1 "Playfair Display",serif;color:var(--maroon)}
+[hidden]{display:none!important}
+/* wishes page */
+.pw .col{padding-top:calc(var(--s)*20)}
+.wall{position:absolute;left:0;right:0;top:36%;bottom:19%;z-index:4}
+.bub{position:absolute;display:flex;align-items:center;gap:7px;max-width:42%;padding:7px 11px 7px 7px;border-radius:16px;border:1px solid rgba(184,135,58,.55);background:rgba(255,251,243,.93);box-shadow:0 6px 16px rgba(110,50,30,.14);color:var(--ink);font:500 13px/1.25 Num,"Cormorant Garamond",serif;text-align:left;cursor:pointer;animation:float var(--fd,9s) ease-in-out var(--fdl,0s) infinite alternate;opacity:0;transition:opacity .8s}
+.bub.in{opacity:1}
+.bub:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.bub .av{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--maroon);color:#fbefdc;font:500 14px/1 "Playfair Display",serif;overflow:hidden}
+.bub .av img{width:100%;height:100%;object-fit:cover}
+.bub .av svg{width:15px;height:15px}
+.bub .bt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bub b{display:block;font:600 12px/1.2 Num,"Cormorant Garamond",serif;color:var(--maroon);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@keyframes float{from{translate:0 0}to{translate:var(--fx,6px) var(--fy,-10px)}}
+.wempty{position:absolute;left:50%;top:40%;translate:-50% -50%;width:80%;text-align:center;font:400 calc(var(--s)*7)/1.2 Allura,cursive;color:var(--maroon);opacity:.8}
+.wfoot{position:absolute;left:0;right:0;bottom:calc(var(--s)*14);z-index:6;display:flex;flex-direction:column;align-items:center;gap:8px}
+.wfoot .btn svg{width:calc(var(--s)*5);height:calc(var(--s)*5)}
+.wcount{min-height:1em;font:500 14px/1.2 Num,"Cormorant Garamond",serif;color:var(--ink)}
+.wcount button{border:0;background:none;padding:6px 4px;min-height:32px;color:var(--maroon);font:600 14px/1 Num,"Cormorant Garamond",serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+/* sheet and viewer */
+.sheet,.viewer{position:fixed;inset:0;z-index:100;display:flex;align-items:flex-end;justify-content:center;background:rgba(40,8,12,.55);backdrop-filter:blur(3px);overscroll-behavior:contain}
+.sheet[hidden],.viewer[hidden]{display:none}
+.sbox,.vbox{position:relative;width:min(100%,520px);max-height:92dvh;overflow:auto;-webkit-overflow-scrolling:touch;padding:18px 18px calc(18px + env(safe-area-inset-bottom));border-radius:20px 20px 0 0;background:var(--cream) url(a/paper.webp) 0 0/320px;color:var(--ink);font:500 16px/1.4 Num,"Cormorant Garamond",serif;animation:up .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.viewer{align-items:center;padding:16px}.vbox{border-radius:18px;max-height:88dvh;text-align:center;padding:26px 20px 22px}
+.shead{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.shead h3{font:italic 400 22px/1.2 "Playfair Display",serif;color:var(--maroon)}
+.x{width:44px;height:44px;border:0;background:none;font:400 30px/1 serif;color:var(--maroon);cursor:pointer}
+.vbox .x{position:absolute;right:6px;top:4px}
+.sbox label{display:block;margin:12px 0 5px;font-weight:600;color:var(--maroon)}
+.sbox label span,.mlab span{font-weight:500;color:var(--ink);opacity:.75}
+.sbox input,.sbox textarea{width:100%;padding:11px 12px;border-radius:10px;border:1px solid rgba(184,135,58,.6);background:rgba(255,253,248,.95);color:var(--ink);font:500 16px/1.4 Num,"Cormorant Garamond",serif;resize:vertical}
+.sbox input:focus,.sbox textarea:focus{outline:2px solid rgba(184,135,58,.7);outline-offset:1px}
+.cnt{text-align:right;font-size:13px;opacity:.7;margin-top:3px}
+.media{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.mlab{display:block;font-weight:600;color:var(--maroon);margin-bottom:6px;font-size:15px}
+.mbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--gold);background:rgba(255,251,243,.9);color:var(--maroon);font:600 15px/1 Num,"Cormorant Garamond",serif;cursor:pointer;margin:0!important}
+.mbtn svg{width:18px;height:18px}
+.mbtn .dot{width:11px;height:11px;border-radius:50%;background:#b3202f}
+.mbtn.on{background:var(--maroon);color:#fbefdc}.mbtn.on .dot{background:#fff;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.25}}
+.recd,.pic{margin-top:8px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.recd audio{width:100%;height:36px}
+.pic img{max-width:100%;max-height:140px;border-radius:10px;border:1px solid rgba(184,135,58,.5)}
+.rm{border:0;background:none;padding:4px 0;min-height:32px;color:var(--maroon);text-decoration:underline;font:500 14px/1 Num,"Cormorant Garamond",serif;cursor:pointer}
+.note{margin-top:12px;font-size:14px;opacity:.75}
+.err{min-height:1.2em;margin-top:6px;color:#a3121f;font-weight:600;font-size:15px}
+.send{width:100%;margin-top:6px;font-size:18px}
+.send[disabled]{opacity:.6}
+.vbox img{display:block;max-width:100%;max-height:46dvh;margin:0 auto 14px;border-radius:12px}
+.vmsg{font:400 26px/1.3 Allura,cursive;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
+.vbox audio{width:100%;margin-top:12px}
+.vfrom{margin-top:12px;font:600 16px/1.2 Num,"Cormorant Garamond",serif;color:var(--maroon)}
+.allbtn{margin-top:12px;border:0;background:none;color:var(--maroon);text-decoration:underline;font:600 15px/1 Num,"Cormorant Garamond",serif;min-height:40px;cursor:pointer}
+.vlist{text-align:left;display:grid;gap:12px;margin-top:6px}
+.vlist button{display:block;width:100%;text-align:left;padding:12px;border-radius:12px;border:1px solid rgba(184,135,58,.5);background:rgba(255,251,243,.9);font:500 16px/1.35 Num,"Cormorant Garamond",serif;color:var(--ink);cursor:pointer}
+.vlist b{display:block;color:var(--maroon)}
+/* scroll nudge */
+.hint.nudge svg{animation:bob .5s ease-in-out 3}
 .intro .rv{animation:rv 1.4s cubic-bezier(.2,.7,.2,1) backwards}
 @keyframes rv{from{opacity:0;filter:blur(8px)}}
 @media (prefers-reduced-motion:reduce){.pg{transition:--p .01s}.swing,.flame,.hint svg{animation:none}.ly{transform:none}}
@@ -246,8 +319,8 @@ h1,h2{font:italic 400 calc(var(--s)*10.2)/1.04 "Playfair Display",Georgia,serif;
       </div>
       <div class="ly t" style="--d:140"><svg class="div w"><use href="#dv"/></svg></div>
       <div class="ly mul mdp" style="--d:220"><img src="a/mandap.webp" alt="Watercolour mandapam decorated with garlands"></div>
-      <div class="ly row venue t" style="--d:250"><svg><use href="#pin"/></svg><span><b id="venue"></b><small id="addr"></small></span></div>
-      <div class="ly t" style="--d:270;margin-top:calc(var(--s)*6)"><a class="obtn" id="dir" target="_blank" rel="noopener"><svg><use href="#nav"/></svg><span data-k="dir">Get Directions</span></a></div>
+      <a class="ly vcard t" style="--d:250" id="vcard" target="_blank" rel="noopener"><span class="vpin"><svg><use href="#pin"/></svg></span><span class="vtxt"><span class="vlab">Venue</span><b id="venue"></b><small id="addr"></small></span></a>
+      <div class="ly t" style="--d:270;margin-top:calc(var(--s)*4)"><a class="dbtn" id="dir" target="_blank" rel="noopener"><svg><use href="#nav"/></svg><span data-k="dir">Get Directions</span></a></div>
       <div class="ly t" style="--d:285;margin-top:calc(var(--s)*3)"><a class="lnk" id="gcal" target="_blank" rel="noopener"><svg><use href="#cal"/></svg><span data-k="cal">Add to Calendar</span></a></div>
     </div>
   </section>
@@ -269,7 +342,25 @@ h1,h2{font:italic 400 calc(var(--s)*10.2)/1.04 "Playfair Display",Georgia,serif;
     <div class="ly mul" style="--d:240;left:62%;top:73%;width:30%"><img class="sway" src="a/floral.webp" alt="" style="transform:rotate(160deg)"></div>
   </section>
 
-  <!-- 5 · Closing -->
+  <!-- 5 · Wishes -->
+  <section class="pg pw" aria-label="Blessings and wishes">
+    <div class="ly mul" style="--d:120;left:-17%;top:-11%;width:40%"><img src="a/floral.webp" alt="" style="transform:scaleX(-1)"></div>
+    <div class="ly mul" style="--d:120;right:-17%;top:-11%;width:40%"><img src="a/floral.webp" alt=""></div>
+    <div class="ly mul" style="--d:90;left:-14%;bottom:-9%;width:36%"><img src="a/floral.webp" alt="" style="transform:scale(-1,-1)"></div>
+    <div class="ly mul" style="--d:90;right:-14%;bottom:-9%;width:36%"><img src="a/floral.webp" alt="" style="transform:scaleY(-1)"></div>
+    <div class="wall" id="wall" aria-label="Wishes from family and friends"></div>
+    <div class="col">
+      <h2 class="ly t" style="--d:60">Your<br>Blessings</h2>
+      <div class="ly t" style="--d:80;margin-top:calc(var(--s)*3)"><svg class="div"><use href="#dv"/></svg></div>
+      <p class="ly lead t" style="--d:100;margin-top:calc(var(--s)*2);font-size:calc(var(--s)*4.6)">Leave a few words, a voice note<br>or a photo for the couple.</p>
+    </div>
+    <div class="wfoot t">
+      <button class="btn" id="wishBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg>Write a wish</button>
+      <p class="wcount" id="wcount"></p>
+    </div>
+  </section>
+
+  <!-- 6 · Closing -->
   <section class="pg p4" aria-label="With love">
     <div class="ly mul" style="--d:150;left:-17%;top:-10%;width:44%"><img class="sway l" src="a/floral.webp" alt="" style="transform:scaleX(-1)"></div>
     <div class="ly" style="--d:60;right:6%;top:-3%;width:13%"><img class="swing" src="a/diya.webp" alt=""><span class="flame"></span></div>
@@ -292,6 +383,44 @@ h1,h2{font:italic 400 calc(var(--s)*10.2)/1.04 "Playfair Display",Georgia,serif;
   <button class="hint off" id="hint" type="button" aria-label="Next page"><svg><use href="#up"/></svg><span data-k="hint">Swipe up</span></button>
   <button class="again off" id="again" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 4v4h4"/></svg>Open again</button>
 </main>
+
+<div class="sheet" id="sheet" hidden>
+  <form class="sbox" id="wishForm" novalidate>
+    <div class="shead"><h3>Your wish for the couple</h3><button type="button" class="x" data-close aria-label="Close">&times;</button></div>
+    <label for="wName">Your name <span>(optional)</span></label>
+    <input id="wName" maxlength="60" autocomplete="name" placeholder="e.g. Lakshmi Aunty, Chennai">
+    <label for="wMsg">A line or two</label>
+    <textarea id="wMsg" maxlength="600" rows="4" placeholder="Write your blessing…"></textarea>
+    <div class="cnt"><span id="wCnt">0</span>/600</div>
+    <div class="media">
+      <div class="mcol">
+        <span class="mlab">Voice message <span>(up to 60s)</span></span>
+        <button type="button" class="mbtn" id="recBtn"><i class="dot"></i><span id="recTxt">Record</span></button>
+        <div class="recd" id="recd" hidden><audio id="recAudio" controls preload="metadata"></audio><button type="button" class="rm" id="recDel">Remove</button></div>
+      </div>
+      <div class="mcol">
+        <span class="mlab">Photo memory</span>
+        <label class="mbtn" for="wPhoto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg><span>Add photo</span></label>
+        <input type="file" id="wPhoto" accept="image/*" hidden>
+        <div class="pic" id="pic" hidden><img id="picImg" alt="Your photo"><button type="button" class="rm" id="picDel">Remove</button></div>
+      </div>
+    </div>
+    <p class="note">Your wish appears on this page for everyone with the link.</p>
+    <p class="err" id="wErr" role="alert"></p>
+    <button type="submit" class="btn send" id="sendBtn">Send wish</button>
+  </form>
+</div>
+
+<div class="viewer" id="viewer" hidden>
+  <div class="vbox" role="dialog" aria-modal="true" aria-labelledby="vName">
+    <button type="button" class="x" data-close aria-label="Close">&times;</button>
+    <img id="vImg" alt="" hidden>
+    <p class="vmsg" id="vMsg"></p>
+    <audio id="vAudio" controls preload="none" hidden></audio>
+    <p class="vfrom">— <span id="vName"></span></p>
+    <button type="button" class="allbtn" id="vAll" hidden>See all wishes</button>
+  </div>
+</div>
 
 <script src="js/gsap.min.js"></script>
 <script>
@@ -327,7 +456,7 @@ function setLang(l){
     else{const f=document.createElement('span');f.className='fam';f.textContent='& Family';h.append(e.groom+' &',document.createElement('br'),e.bride,f)}}
   $('lname').textContent=e.short;
   const place=EV.en.venue+', '+EV.en.addr.join(', ');
-  $('dir').href=EV.en.map||'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(place);
+  $('dir').href=EV.en.map||'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(place);$('vcard').href=$('dir').href;
   $('gcal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(`${t.evt} · ${e.groom} & ${e.bride}`)+'&dates='+z(start)+'/'+z(end)+'&location='+encodeURIComponent(e.venue+', '+e.addr.join(', '))+'&details='+encodeURIComponent(t.note.replace(/\n/g,' '));
   document.title='Engagement · '+e.short;
   const done=document.querySelector('.done');if(done)done.textContent=Date.now()<end?t.today:t.thanks;
@@ -359,7 +488,7 @@ function go(n,fromDrag){
   // pages jumped over stay parked
   ui();
   setTimeout(()=>{busy=false},650);
-  setTimeout(()=>{pgs.forEach((p,i)=>{if(i!==cur)p.classList.remove('v')});pgs[0].classList.remove('intro')},1050);
+  setTimeout(()=>{pgs.forEach((p,i)=>{if(i!==cur)p.classList.remove('v')});pgs[0].classList.remove('intro');nudgeCount=0;scheduleNudge()},1050);
 }
 /* ---------- gold dust (canvas) ---------- */
 const dust=$('dust'),dx2=dust.getContext('2d');let DW=0,DH=0,DPR=1,parts=[],dustOn=!matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -459,14 +588,138 @@ function openEnv(){
 }
 /* a tap during the opening speeds it up for repeat visitors */
 stage.addEventListener('pointerdown',()=>{if(seq&&seq.time()>1&&seq.timeScale()<2.5)seq.timeScale(2.5)});
+stage.addEventListener('pointerdown',()=>{cancelNudge();scheduleNudge(7000)});
+
+/* ---------- scroll nudge: after 5s idle, peek at the next page ---------- */
+let nudgeT=null,nudgeTw=null,nudgeCount=0;
+function cancelNudge(){clearTimeout(nudgeT);hint.classList.remove('nudge');
+  if(nudgeTw){nudgeTw.kill();nudgeTw=null;const c=pgs[cur],n=pgs[cur+1];c.classList.remove('drag');setP(c,0);if(n){n.classList.remove('drag','v');setP(n,1)}}}
+function scheduleNudge(d=5000){clearTimeout(nudgeT);nudgeT=setTimeout(doNudge,d)}
+function doNudge(){
+  if(busy||seq||modalOpen()||document.hidden)return scheduleNudge(4000);
+  if(cur===0){if(nudgeCount++<4){gsap.to(seal,{rotation:7,duration:.11,repeat:5,yoyo:true,ease:'sine.inOut',onComplete:()=>gsap.set(seal,{rotation:0})});scheduleNudge(7000)}return}
+  if(cur>=N-1||nudgeCount>=3)return;
+  const c=pgs[cur],n=pgs[cur+1],o={v:0},up=()=>{setP(c,-o.v);setP(n,1-o.v)};
+  c.classList.add('drag');n.classList.add('drag','v');hint.classList.add('nudge');
+  nudgeTw=gsap.timeline({onComplete:()=>{c.classList.remove('drag');n.classList.remove('drag','v');setP(c,0);setP(n,1);nudgeTw=null;hint.classList.remove('nudge');nudgeCount++;scheduleNudge(9000)}})
+    .to(o,{v:.3,duration:.8,ease:'sine.inOut',onUpdate:up}).to(o,{v:0,duration:.9,ease:'sine.inOut',onUpdate:up},'+=.3');
+}
+scheduleNudge();
+
+/* ---------- wishes: stored in Supabase (engagement-wishes) ---------- */
+const SB='https://dyjnryfsmqbyzojteain.supabase.co',SBK='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR5am5yeWZzbXFieXpvanRlYWluIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzMTY1MDMsImV4cCI6MjExMTg5MjUwM30.eePsfx1FYX0MxI-tBOdNAyDFM5BdJtU6snfEkSRLGyo',SBH={apikey:SBK,Authorization:'Bearer '+SBK};
+const pub=pth=>`${SB}/storage/v1/object/public/wishes/${pth}`;
+const wall=$('wall'),sheet=$('sheet'),viewer=$('viewer'),form=$('wishForm'),wErr=$('wErr');
+let wishes=[],shown=[],rotT=null;
+const modalOpen=()=>!sheet.hidden||!viewer.hidden;
+function closeModals(){sheet.hidden=true;viewer.hidden=true;$('vAudio').pause();const r=$('recAudio');r.pause()}
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeModals);
+[sheet,viewer].forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModals()}));
+const uid=()=>(crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)}));
+const MIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+async function loadWishes(){
+  try{const r=await fetch(`${SB}/rest/v1/wishes?select=id,name,message,audio_path,image_path,created_at&order=created_at.desc&limit=200`,{headers:SBH});
+    if(!r.ok)throw new Error(r.status);wishes=await r.json()}catch(e){wishes=[]}
+  renderWall()}
+const SLOTS=[[3,2],[49,8],[5,27],[50,32],[2,53],[47,58],[7,78],[49,82]];
+function bubble(w,slot){
+  const b=document.createElement('button');b.type='button';b.className='bub';
+  const [x,y]=SLOTS[slot];b.style.left=(x+Math.random()*3)+'%';b.style.top=(y+Math.random()*3)+'%';
+  b.style.setProperty('--fd',(7+Math.random()*5).toFixed(1)+'s');b.style.setProperty('--fdl',(-Math.random()*6).toFixed(1)+'s');
+  b.style.setProperty('--fx',(Math.random()*12-6).toFixed(0)+'px');b.style.setProperty('--fy',(-6-Math.random()*8).toFixed(0)+'px');
+  const av=document.createElement('span');av.className='av';
+  if(w.image_path){const im=document.createElement('img');im.src=pub(w.image_path);im.alt='';im.loading='lazy';av.append(im)}
+  else if(w.audio_path&&!(w.message||'').trim()){av.innerHTML=MIC}
+  else av.textContent=((w.name||'').trim()[0]||'♥').toUpperCase();
+  const t=document.createElement('span');const nm=document.createElement('b');nm.textContent=(w.name||'').trim()||'A well-wisher';
+  const tx=document.createElement('span');tx.className='bt';
+  tx.textContent=(w.message||'').trim()||(w.audio_path?'Sent a voice message':'Shared a photo');
+  t.append(nm,tx);b.append(av,t);b.setAttribute('aria-label','Wish from '+nm.textContent);
+  b.onclick=()=>openWish(w);requestAnimationFrame(()=>requestAnimationFrame(()=>b.classList.add('in')));return b}
+function renderWall(){
+  wall.textContent='';clearInterval(rotT);
+  const n=wishes.length,wc=$('wcount');wc.textContent='';
+  if(!n){const e=document.createElement('p');e.className='wempty';e.textContent='Be the first to bless them';wall.append(e);wc.textContent='No wishes yet';return}
+  shown=wishes.slice(0,SLOTS.length);shown.forEach((w,i)=>wall.append(bubble(w,i)));
+  wc.append(`${n} ${n===1?'wish':'wishes'} so far · `);const all=document.createElement('button');all.type='button';all.textContent='See all';all.onclick=openAll;wc.append(all);
+  if(n>SLOTS.length){let next=SLOTS.length;rotT=setInterval(()=>{if(cur!==pgs.indexOf(pw))return;const slot=Math.floor(Math.random()*SLOTS.length),old=wall.children[slot];if(!old)return;
+    old.classList.remove('in');setTimeout(()=>{const nb=bubble(wishes[next%n],slot);old.replaceWith(nb);next++},800)},6000)}
+}
+const pw=document.querySelector('.pw');
+function openWish(w){
+  const vb=viewer.querySelector('.vbox');vb.querySelector('.vlist')?.remove();
+  const im=$('vImg'),au=$('vAudio'),msg=$('vMsg');
+  im.hidden=!w.image_path;if(w.image_path){im.src=pub(w.image_path);im.alt='Photo from '+((w.name||'').trim()||'a well-wisher')}
+  msg.hidden=!(w.message||'').trim();msg.textContent=(w.message||'').trim();
+  au.hidden=!w.audio_path;if(w.audio_path)au.src=pub(w.audio_path);else au.removeAttribute('src');
+  $('vName').textContent=(w.name||'').trim()||'A well-wisher';$('vName').parentElement.hidden=false;
+  $('vAll').hidden=wishes.length<2;viewer.hidden=false;if(w.audio_path)au.play().catch(()=>{});
+}
+function openAll(){
+  const vb=viewer.querySelector('.vbox');vb.querySelector('.vlist')?.remove();
+  $('vImg').hidden=true;$('vAudio').hidden=true;$('vAudio').pause();$('vMsg').hidden=false;$('vMsg').textContent='All the wishes';$('vName').parentElement.hidden=true;$('vAll').hidden=true;
+  const list=document.createElement('div');list.className='vlist';
+  wishes.forEach(w=>{const b=document.createElement('button');b.type='button';const nm=document.createElement('b');nm.textContent=(w.name||'').trim()||'A well-wisher';
+    const tx=document.createElement('span');tx.textContent=((w.message||'').trim()||'')+(w.audio_path?(w.message?' · ':'')+'voice note':'')+(w.image_path?' · photo':'');
+    b.append(nm,tx);b.onclick=()=>openWish(w);list.append(b)});
+  vb.append(list);viewer.hidden=false}
+$('vAll').onclick=openAll;
+
+/* the form */
+const wMsg=$('wMsg');wMsg.addEventListener('input',()=>$('wCnt').textContent=wMsg.value.length);
+$('wishBtn').onclick=()=>{wErr.textContent='';sheet.hidden=false;cancelNudge()};
+let rec=null,recChunks=[],recBlob=null,recStream=null,recTick=null,recStart=0;
+const pickMime=()=>{if(!window.MediaRecorder)return'';for(const m of['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg'])if(MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(m))return m;return''};
+function stopRec(){if(rec&&rec.state!=='inactive')rec.stop()}
+$('recBtn').onclick=async()=>{
+  wErr.textContent='';
+  if(rec&&rec.state==='recording'){stopRec();return}
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){wErr.textContent='Voice recording is not supported in this browser. You can still write a message.';return}
+  try{recStream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){wErr.textContent='Microphone permission was not given.';return}
+  const mime=pickMime();recChunks=[];rec=mime?new MediaRecorder(recStream,{mimeType:mime}):new MediaRecorder(recStream);
+  rec.ondataavailable=e=>{if(e.data.size)recChunks.push(e.data)};
+  rec.onstop=()=>{clearInterval(recTick);recStream.getTracks().forEach(t=>t.stop());$('recBtn').classList.remove('on');$('recTxt').textContent='Record again';
+    recBlob=new Blob(recChunks,{type:(rec.mimeType||mime||'audio/webm').split(';')[0]});$('recAudio').src=URL.createObjectURL(recBlob);$('recd').hidden=false};
+  rec.start();recStart=Date.now();$('recBtn').classList.add('on');$('recd').hidden=true;
+  const tick=()=>{const s2=Math.floor((Date.now()-recStart)/1000);$('recTxt').textContent=`Stop · 0:${String(s2).padStart(2,'0')}`;if(s2>=60)stopRec()};tick();recTick=setInterval(tick,250);
+};
+$('recDel').onclick=()=>{recBlob=null;$('recAudio').removeAttribute('src');$('recd').hidden=true;$('recTxt').textContent='Record'};
+let picBlob=null;
+$('wPhoto').onchange=async e=>{const f=e.target.files[0];if(!f)return;wErr.textContent='';
+  try{const bmp=await createImageBitmap(f);const k=Math.min(1,1280/Math.max(bmp.width,bmp.height));const c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);
+    c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);picBlob=await new Promise(r=>c.toBlob(r,'image/jpeg',.82));
+    $('picImg').src=URL.createObjectURL(picBlob);$('pic').hidden=false}catch(err){wErr.textContent='That photo could not be read. Try another one.'}
+  e.target.value=''};
+$('picDel').onclick=()=>{picBlob=null;$('pic').hidden=true};
+const EXT={'audio/webm':'webm','audio/mp4':'m4a','audio/x-m4a':'m4a','audio/ogg':'ogg','audio/mpeg':'mp3','audio/aac':'aac'};
+async function upload(path,blob,type){const r=await fetch(`${SB}/storage/v1/object/wishes/${path}`,{method:'POST',headers:{...SBH,'Content-Type':type,'x-upsert':'false'},body:blob});if(!r.ok)throw new Error('upload '+r.status)}
+form.onsubmit=async e=>{
+  e.preventDefault();wErr.textContent='';
+  if(rec&&rec.state==='recording'){wErr.textContent='Stop the recording first.';return}
+  const name=$('wName').value.trim().slice(0,60),message=wMsg.value.trim().slice(0,600);
+  if(!message&&!recBlob&&!picBlob){wErr.textContent='Add a message, a voice note or a photo.';return}
+  const btn=$('sendBtn');btn.disabled=true;btn.textContent='Sending…';
+  try{
+    const row={name:name||null,message:message||null,audio_path:null,image_path:null};
+    if(recBlob){const t=recBlob.type in EXT?recBlob.type:'audio/webm';row.audio_path=`voice/${uid()}.${EXT[t]}`;await upload(row.audio_path,recBlob,t==='audio/x-m4a'?'audio/mp4':t)}
+    if(picBlob){row.image_path=`photo/${uid()}.jpg`;await upload(row.image_path,picBlob,'image/jpeg')}
+    const r=await fetch(`${SB}/rest/v1/wishes`,{method:'POST',headers:{...SBH,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(row)});
+    if(!r.ok)throw new Error('save '+r.status);
+    wishes.unshift({...row,id:uid(),created_at:new Date().toISOString()});renderWall();
+    form.reset();$('wCnt').textContent='0';$('recDel').onclick();$('picDel').onclick();
+    sheet.hidden=true;$('wcount').prepend('Thank you! ');
+  }catch(err){wErr.textContent='Could not send right now. Please check your connection and try again.'}
+  btn.disabled=false;btn.textContent='Send wish';
+};
+loadWishes();
 $('open').onclick=openEnv;$('seal').onclick=openEnv;
 if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission!=='function')setTimeout(()=>enableGyro(),0);
 /* wheel */
 let wAcc=0,wT;
-stage.addEventListener('wheel',e=>{e.preventDefault();if(busy)return;wAcc+=e.deltaY;clearTimeout(wT);wT=setTimeout(()=>wAcc=0,180);
+stage.addEventListener('wheel',e=>{e.preventDefault();cancelNudge();scheduleNudge();if(busy)return;wAcc+=e.deltaY;clearTimeout(wT);wT=setTimeout(()=>wAcc=0,180);
   if(Math.abs(wAcc)>25){if(cur===0&&wAcc>0)openEnv();else go(cur+(wAcc>0?1:-1));wAcc=0}},{passive:false});
 /* keys */
-addEventListener('keydown',e=>{if(['ArrowDown','PageDown',' ','ArrowRight'].includes(e.key)){e.preventDefault();if(!busy){if(cur===0)openEnv();else go(cur+1)}}if(['ArrowUp','PageUp','ArrowLeft'].includes(e.key)){e.preventDefault();if(!busy)go(cur-1)}});
+addEventListener('keydown',e=>{if(modalOpen()){if(e.key==='Escape')closeModals();return}if(e.target.closest&&e.target.closest('input,textarea'))return;cancelNudge();scheduleNudge();if(['ArrowDown','PageDown',' ','ArrowRight'].includes(e.key)){e.preventDefault();if(!busy){if(cur===0)openEnv();else go(cur+1)}}if(['ArrowUp','PageUp','ArrowLeft'].includes(e.key)){e.preventDefault();if(!busy)go(cur-1)}});
 /* touch drag with live parallax */
 let y0=null,f=0,t0=0;
 stage.addEventListener('pointerdown',e=>{if(busy||e.pointerType==='mouse'||e.target.closest('a,button'))return;y0=e.clientY;t0=performance.now();f=0});
