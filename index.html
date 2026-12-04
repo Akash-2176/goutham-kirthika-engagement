@@ -167,7 +167,11 @@ h1,h2{font:italic 400 calc(var(--s)*10.2)/1.04 "Playfair Display",Georgia,serif;
 .note p{position:absolute;inset:16% 12% 18% 14%;display:flex;align-items:center;justify-content:center;font:400 calc(var(--s)*10.4)/1.12 Allura,cursive;color:var(--ink);text-align:left}
 .done{grid-column:1/-1;font:italic 500 calc(var(--s)*7)/1.2 "Playfair Display",serif;color:var(--maroon);border:0!important;background:none!important;box-shadow:none!important}
 /* page 5 */
-.p4 .col{padding-top:calc(var(--s)*40)}
+.p4 .col{padding-top:calc(var(--s)*16)}
+.wishcta{display:flex;flex-direction:column;align-items:center;gap:calc(var(--s)*1.6);margin-top:calc(var(--s)*6)}
+.wishcta .btn svg{width:calc(var(--s)*5);height:calc(var(--s)*5)}
+.wsub{font:italic 500 calc(var(--s)*3.8)/1.3 Num,"Cormorant Garamond",serif;color:var(--ink);opacity:.8}
+.wthx{font:600 calc(var(--s)*3.9)/1.3 Num,"Cormorant Garamond",serif;color:var(--maroon)}
 .p4 .script{rotate:-4deg;font-size:calc(var(--s)*10.6);line-height:1.12}
 /* chrome */
 .grain{position:absolute;inset:0;z-index:40;pointer-events:none;background:url(a/grain.webp) 0 0/180px;mix-blend-mode:multiply;opacity:.55}
@@ -365,25 +369,7 @@ h1,h2{font:italic 400 calc(var(--s)*10.2)/1.04 "Playfair Display",Georgia,serif;
     <div class="ly mul" style="--d:240;left:62%;top:73%;width:30%"><img class="sway" src="a/floral.webp" alt="" style="transform:rotate(160deg)"></div>
   </section>
 
-  <!-- 5 · Wishes -->
-  <section class="pg pw" aria-label="Blessings and wishes">
-    <div class="ly mul" style="--d:120;left:-17%;top:-11%;width:40%"><img src="a/floral.webp" alt="" style="transform:scaleX(-1)"></div>
-    <div class="ly mul" style="--d:120;right:-17%;top:-11%;width:40%"><img src="a/floral.webp" alt=""></div>
-    <div class="ly mul" style="--d:90;left:-14%;bottom:-9%;width:36%"><img src="a/floral.webp" alt="" style="transform:scale(-1,-1)"></div>
-    <div class="ly mul" style="--d:90;right:-14%;bottom:-9%;width:36%"><img src="a/floral.webp" alt="" style="transform:scaleY(-1)"></div>
-    <div class="wall" id="wall" aria-label="Wishes from family and friends"></div>
-    <div class="col">
-      <h2 class="ly t" style="--d:60">Your<br>Blessings</h2>
-      <div class="ly t" style="--d:80;margin-top:calc(var(--s)*3)"><svg class="div"><use href="#dv"/></svg></div>
-      <p class="ly lead t" style="--d:100;margin-top:calc(var(--s)*2);font-size:calc(var(--s)*4.6)">Leave a few words, a voice note<br>or a photo for the couple.</p>
-    </div>
-    <div class="wfoot t">
-      <button class="btn" id="wishBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg>Write a wish</button>
-      <p class="wcount" id="wcount"></p>
-    </div>
-  </section>
-
-  <!-- 6 · Closing -->
+  <!-- 5 · Closing -->
   <section class="pg p4" aria-label="With love">
     <div class="ly mul" style="--d:150;left:-17%;top:-10%;width:44%"><img class="sway l" src="a/floral.webp" alt="" style="transform:scaleX(-1)"></div>
     <div class="ly" style="--d:60;right:6%;top:-3%;width:13%"><img class="swing" src="a/diya.webp" alt=""><span class="flame"></span></div>
@@ -394,6 +380,8 @@ h1,h2{font:italic 400 calc(var(--s)*10.2)/1.04 "Playfair Display",Georgia,serif;
       <p class="ly lead t" style="--d:140;margin-top:calc(var(--s)*4);font-style:normal;font-size:calc(var(--s)*5.4)" data-k="fwd">We look forward to<br>celebrating this special<br>milestone with you.</p>
       <p class="ly t love" style="--d:160;margin-top:calc(var(--s)*7)" data-k="love">With love,</p>
       <p class="ly names t" style="--d:180;margin-top:calc(var(--s)*4);font-size:calc(var(--s)*9)" id="names2"></p>
+      <div class="ly t wishcta" style="--d:200"><button class="btn" id="wishBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg>Send your wishes</button>
+        <p class="wsub">A line, a voice note or a photo, just for the couple</p><p class="wthx" id="wthx" hidden>Thank you! Your wish has reached Goutham &amp; Kiruthika.</p></div>
     </div>
   </section>
 
@@ -431,21 +419,10 @@ h1,h2{font:italic 400 calc(var(--s)*10.2)/1.04 "Playfair Display",Georgia,serif;
     </div>
     <p class="err" id="wErr" role="alert"></p>
     <button type="submit" class="btn send" id="sendBtn">Send wish</button>
-    <label class="consent"><input type="checkbox" id="wOk" checked> Goutham &amp; Kiruthika may reply to me on WhatsApp. Your wish shows on this page; your number stays private.</label>
+    <label class="consent"><input type="checkbox" id="wOk" checked> Goutham &amp; Kiruthika may reply to me on WhatsApp. Your wish goes only to the couple, and your number stays private.</label>
   </form>
 </div>
 
-<div class="viewer" id="viewer" hidden>
-  <div class="vbox" role="dialog" aria-modal="true" aria-labelledby="vName">
-    <button type="button" class="x" data-close aria-label="Close">&times;</button>
-    <img id="vImg" alt="" hidden>
-    <p class="vmsg" id="vMsg"></p>
-    <audio id="vAudio" controls preload="none" hidden></audio>
-    <p class="vfrom">— <span id="vName"></span></p>
-    <p class="vrx" id="vRx" hidden></p>
-    <button type="button" class="allbtn" id="vAll" hidden>See all wishes</button>
-  </div>
-</div>
 
 <script src="js/gsap.min.js"></script>
 <script>
@@ -638,65 +615,12 @@ scheduleNudge();
 /* ---------- wishes: stored in Supabase (engagement-wishes) ---------- */
 const SB='https://dyjnryfsmqbyzojteain.supabase.co',SBK='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR5am5yeWZzbXFieXpvanRlYWluIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzMTY1MDMsImV4cCI6MjExMTg5MjUwM30.eePsfx1FYX0MxI-tBOdNAyDFM5BdJtU6snfEkSRLGyo',SBH={apikey:SBK,Authorization:'Bearer '+SBK};
 const pub=pth=>`${SB}/storage/v1/object/public/wishes/${pth}`;
-const wall=$('wall'),sheet=$('sheet'),viewer=$('viewer'),form=$('wishForm'),wErr=$('wErr');
-let wishes=[],shown=[],rotT=null;
-const modalOpen=()=>!sheet.hidden||!viewer.hidden;
-function closeModals(){sheet.hidden=true;viewer.hidden=true;$('vAudio').pause();const r=$('recAudio');r.pause()}
+const sheet=$('sheet'),form=$('wishForm'),wErr=$('wErr');
+const modalOpen=()=>!sheet.hidden;
+function closeModals(){sheet.hidden=true;$('recAudio').pause()}
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeModals);
-[sheet,viewer].forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModals()}));
+sheet.addEventListener('click',e=>{if(e.target===sheet)closeModals()});
 const uid=()=>(crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)}));
-const RX={heart:'❤️',pray:'🙏',smile:'😊',tears:'🥹'};
-const MIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
-async function loadWishes(){
-  try{const r=await fetch(`${SB}/rest/v1/wishes?select=id,name,message,audio_path,image_path,reaction,created_at&order=created_at.desc&limit=200`,{headers:SBH});
-    if(!r.ok)throw new Error(r.status);wishes=await r.json()}catch(e){wishes=[]}
-  renderWall()}
-const SLOTS=[[3,2],[49,8],[5,27],[50,32],[2,53],[47,58],[7,78],[49,82]];
-function bubble(w,slot){
-  const b=document.createElement('button');b.type='button';b.className='bub';
-  const [x,y]=SLOTS[slot];b.style.left=(x+Math.random()*3)+'%';b.style.top=(y+Math.random()*3)+'%';
-  b.style.setProperty('--fd',(7+Math.random()*5).toFixed(1)+'s');b.style.setProperty('--fdl',(-Math.random()*6).toFixed(1)+'s');
-  b.style.setProperty('--fx',(Math.random()*12-6).toFixed(0)+'px');b.style.setProperty('--fy',(-6-Math.random()*8).toFixed(0)+'px');
-  const av=document.createElement('span');av.className='av';
-  if(w.image_path){const im=document.createElement('img');im.src=pub(w.image_path);im.alt='';im.loading='lazy';av.append(im)}
-  else if(w.audio_path&&!(w.message||'').trim()){av.innerHTML=MIC}
-  else av.textContent=((w.name||'').trim()[0]||'♥').toUpperCase();
-  const t=document.createElement('span');const nm=document.createElement('b');nm.textContent=(w.name||'').trim()||'A well-wisher';
-  const tx=document.createElement('span');tx.className='bt';
-  tx.textContent=(w.message||'').trim()||(w.audio_path?'Sent a voice message':'Shared a photo');
-  t.append(nm,tx);b.append(av,t);
-  if(RX[w.reaction]){const r=document.createElement('span');r.className='rx';r.textContent=RX[w.reaction];r.title='The couple reacted';b.append(r)}b.setAttribute('aria-label','Wish from '+nm.textContent);
-  b.onclick=()=>openWish(w);requestAnimationFrame(()=>requestAnimationFrame(()=>b.classList.add('in')));return b}
-function renderWall(){
-  wall.textContent='';clearInterval(rotT);
-  const n=wishes.length,wc=$('wcount');wc.textContent='';
-  if(!n){const e=document.createElement('p');e.className='wempty';e.textContent='Be the first to bless them';wall.append(e);wc.textContent='No wishes yet';return}
-  shown=wishes.slice(0,SLOTS.length);shown.forEach((w,i)=>wall.append(bubble(w,i)));
-  wc.append(`${n} ${n===1?'wish':'wishes'} so far · `);const all=document.createElement('button');all.type='button';all.textContent='See all';all.onclick=openAll;wc.append(all);
-  if(n>SLOTS.length){let next=SLOTS.length;rotT=setInterval(()=>{if(cur!==pgs.indexOf(pw))return;const slot=Math.floor(Math.random()*SLOTS.length),old=wall.children[slot];if(!old)return;
-    old.classList.remove('in');setTimeout(()=>{const nb=bubble(wishes[next%n],slot);old.replaceWith(nb);next++},800)},6000)}
-}
-const pw=document.querySelector('.pw');
-function openWish(w){
-  const vb=viewer.querySelector('.vbox');vb.querySelector('.vlist')?.remove();
-  const im=$('vImg'),au=$('vAudio'),msg=$('vMsg');
-  im.hidden=!w.image_path;if(w.image_path){im.src=pub(w.image_path);im.alt='Photo from '+((w.name||'').trim()||'a well-wisher')}
-  msg.hidden=!(w.message||'').trim();msg.textContent=(w.message||'').trim();
-  au.hidden=!w.audio_path;if(w.audio_path)au.src=pub(w.audio_path);else au.removeAttribute('src');
-  $('vName').textContent=(w.name||'').trim()||'A well-wisher';$('vName').parentElement.hidden=false;
-  const vr=$('vRx');vr.hidden=!RX[w.reaction];if(RX[w.reaction])vr.textContent=RX[w.reaction]+'  Goutham & Kiruthika reacted to this';
-  $('vAll').hidden=wishes.length<2;viewer.hidden=false;if(w.audio_path)au.play().catch(()=>{});
-}
-function openAll(){
-  const vb=viewer.querySelector('.vbox');vb.querySelector('.vlist')?.remove();
-  $('vImg').hidden=true;$('vRx').hidden=true;$('vAudio').hidden=true;$('vAudio').pause();$('vMsg').hidden=false;$('vMsg').textContent='All the wishes';$('vName').parentElement.hidden=true;$('vAll').hidden=true;
-  const list=document.createElement('div');list.className='vlist';
-  wishes.forEach(w=>{const b=document.createElement('button');b.type='button';const nm=document.createElement('b');nm.textContent=(w.name||'').trim()||'A well-wisher';
-    const tx=document.createElement('span');tx.textContent=((w.message||'').trim()||'')+(w.audio_path?(w.message?' · ':'')+'voice note':'')+(w.image_path?' · photo':'');
-    b.append(nm,tx);b.onclick=()=>openWish(w);list.append(b)});
-  vb.append(list);viewer.hidden=false}
-$('vAll').onclick=openAll;
-
 /* the form */
 const wMsg=$('wMsg');wMsg.addEventListener('input',()=>$('wCnt').textContent=wMsg.value.length);
 $('wishBtn').onclick=()=>{wErr.textContent='';sheet.hidden=false;cancelNudge()};
@@ -741,13 +665,11 @@ form.onsubmit=async e=>{
     const r=await fetch(`${SB}/rest/v1/rpc/submit_wish`,{method:'POST',headers:{...SBH,'Content-Type':'application/json'},
       body:JSON.stringify({p_name:row.name,p_message:row.message,p_audio_path:row.audio_path,p_image_path:row.image_path,p_phone:phone||null,p_wa_ok:$('wOk').checked})});
     if(!r.ok)throw new Error('save '+r.status);const res=await r.json();if(res&&res.error)throw new Error(res.error);
-    wishes.unshift({...row,id:res.id||uid(),reaction:null,created_at:new Date().toISOString()});renderWall();
     form.reset();$('wOk').checked=true;$('wCnt').textContent='0';$('recDel').onclick();$('picDel').onclick();
-    sheet.hidden=true;$('wcount').prepend('Thank you! ');
+    sheet.hidden=true;$('wthx').hidden=false;document.querySelector('.wsub').hidden=true;$('wishBtn').querySelector('svg').nextSibling.textContent='Send another wish';
   }catch(err){wErr.textContent=err.message==='phone'?'Please check the mobile number (10 digits).':err.message==='too_many'?'Too many wishes from this connection. Please try again later.':'Could not send right now. Please check your connection and try again.'}
   btn.disabled=false;btn.textContent='Send wish';
 };
-loadWishes();
 /* couple page leaves + sparkles */
 {const fx=$('fx');const R=(a,b)=>a+Math.random()*(b-a);
  const LEAF=c=>`<svg viewBox="0 0 20 30"><path d="M10 1C3 9 2 19 10 29c8-10 7-20 0-28Z" fill="${c}" fill-opacity=".78"/><path d="M10 3v25" stroke="#4f6a2a" stroke-opacity=".45" stroke-width=".8"/></svg>`;
@@ -760,9 +682,9 @@ loadWishes();
  [[14,25],[84,23],[22,37],[78,40],[10,58],[90,60],[30,18],[70,17],[50,44],[18,76],[82,74]].forEach(([x,y],k)=>{
    const d=document.createElement('span');d.className='spk';d.style.cssText=`left:${x}%;top:${y}%;--w:${R(11,19)}px;--t:${R(2.4,4)}s;--dl:${-R(0,4)}s`;d.innerHTML=STAR;fx.append(d)});
 }
-/* direct link from the venue QR / return-gift card: ?wish opens the wish form straight away */
+/* direct link from a QR / return-gift card: ?wish opens the wish form straight away */
 if(new URLSearchParams(location.search).has('wish')){
-  setTimeout(()=>{pgs[0].classList.remove('intro');go(pgs.indexOf(pw));setTimeout(()=>{$('wishBtn').click()},1100)},250);
+  setTimeout(()=>{pgs[0].classList.remove('intro');go(N-1);setTimeout(()=>{$('wishBtn').click()},1100)},250);
 }
 $('open').onclick=openEnv;$('seal').onclick=openEnv;
 if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission!=='function')setTimeout(()=>enableGyro(),0);

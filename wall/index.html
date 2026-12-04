@@ -52,6 +52,10 @@ body{background:#4a0d17 radial-gradient(120% 90% at 50% 40%,#7d1626,#3a0a12 70%)
 .mini span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:500 1.1em/1.3 var(--serif)}
 .empty{display:grid;place-items:center;text-align:center;font:400 4em/1.2 Allura,cursive;color:var(--maroon)}
 .empty small{display:block;font:500 .35em/1.4 var(--serif);color:var(--ink)}
+.gate{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(40,8,12,.7);cursor:auto}
+.gate form{width:min(90vw,340px);padding:26px;text-align:center}
+.gate input{width:100%;margin:14px 0 8px;padding:12px;border-radius:10px;border:1px solid var(--line);text-align:center;font-size:26px;letter-spacing:.5em}
+.perr{min-height:1.3em;color:#a3121f;font-weight:600}
 .fs{position:fixed;right:12px;bottom:12px;opacity:.0;transition:opacity .3s;cursor:pointer}
 body:hover .fs{opacity:.9;cursor:pointer}
 </style>
@@ -73,11 +77,12 @@ body:hover .fs{opacity:.9;cursor:pointer}
   </div>
 </div>
 <button class="btn ghost fs" id="fs" type="button">Full screen</button>
+<div class="gate" id="gate" hidden><form class="card" id="gform"><h2 style="font-style:italic;font-weight:400">Venue wall</h2><p class="muted">Enter the couple's 4-digit code</p><input id="gpin" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="4-digit code"><p class="perr" id="perr" role="alert"></p><button class="btn" type="submit">Start the wall</button></form></div>
 <script src="../js/qrcode.js"></script>
 <script src="../js/common.js"></script>
 <script>
 {
-const {RX,pub,el,who,publicWishes,qrSvg,SITE}=EZ;
+const {RX,pub,el,who,rpc,qrSvg,SITE}=EZ;
 const $=id=>document.getElementById(id);
 $('qr').innerHTML=qrSvg(SITE+'?wish=1',5);
 $('fs').onclick=()=>{document.documentElement.requestFullscreen?.().catch(()=>{})};
@@ -98,8 +103,14 @@ function strip(){
   const s=$('strip');s.textContent='';
   wishes.slice(0,4).forEach(w=>{const m=el('div','mini');m.append(el('b','',who(w)),el('span','',(w.message||'').trim()||(w.audio_path?'Voice blessing':'Photo memory')));s.append(m)});
 }
-async function poll(){
-  try{const list=await publicWishes(300);
+let pin='';try{pin=sessionStorage.getItem('ezpin')||''}catch(e){}
+$('gform').onsubmit=e=>{e.preventDefault();pin=$('gpin').value.trim();$('perr').textContent='';poll(true)};
+async function poll(fromGate){
+  if(!pin){$('gate').hidden=false;return}
+  try{const r=await rpc('admin_list',{p_pin:pin});
+    if(r.error){$('gate').hidden=false;$('perr').textContent=r.error==='locked'?'Too many tries. Wait 15 minutes.':(fromGate?'That code is not right.':'');pin='';return}
+    try{sessionStorage.setItem('ezpin',pin)}catch(e){}$('gate').hidden=true;
+    const list=(r.wishes||[]).filter(w=>w.approved);
     const fresh=list.filter(w=>!seen.has(w.id));
     wishes=list;list.forEach(w=>seen.add(w.id));
     $('count').textContent=list.length?`${list.length} ${list.length===1?'blessing':'blessings'}`:'';
@@ -113,7 +124,7 @@ function next(){
   if(!wishes.length){feature(null);return}
   idx=(idx+1)%wishes.length;feature(wishes[idx],false);
 }
-poll();setInterval(poll,12000);setInterval(next,9000);
+poll();setInterval(()=>{if(pin)poll()},12000);setInterval(next,9000);
 }
 </script>
 </body>
