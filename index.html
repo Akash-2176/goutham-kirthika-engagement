@@ -29,7 +29,7 @@
 <title>Goutham & Kiruthika · Engagement</title>
 
 <!-- Hidden looping audio element -->
-<audio id="bg-audio" loop preload="auto">
+<audio id="bg-audio" autoplay loop preload="auto">
   <source src="a/Mangalyam-Theme.m4a" type="audio/mp4">
 </audio>
 
@@ -482,6 +482,8 @@ const audio = document.getElementById('bg-audio');
 const btn = document.getElementById('audio-overlay-btn');
 const icon = btn.querySelector('img');
 
+audio.volume = 0;
+
 const STANDARD_VOLUME = 0.5;
 const FADE_DURATION = 4000;
 const FADE_INTERVAL = 50;
@@ -531,13 +533,27 @@ async function startAudio() {
         audio.volume = 0;
         await audio.play();
 
+        window.removeEventListener('pointerdown', retryAudioOnInteraction);
+        window.removeEventListener('keydown', retryAudioOnInteraction);
         updateAudioButton(true);
         fadeInAudio();
 
     } catch (error) {
         console.log('Audio playback blocked or failed:', error);
+        window.addEventListener('pointerdown', retryAudioOnInteraction);
+        window.addEventListener('keydown', retryAudioOnInteraction);
         updateAudioButton(false);
     }
+}
+
+function retryAudioOnInteraction(event) {
+    if (event.target === btn || btn.contains(event.target)) {
+        return;
+    }
+
+    window.removeEventListener('pointerdown', retryAudioOnInteraction);
+    window.removeEventListener('keydown', retryAudioOnInteraction);
+    startAudio();
 }
 
 // Autoplay by default
