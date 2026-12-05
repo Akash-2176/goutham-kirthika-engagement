@@ -533,6 +533,11 @@ async function startAudio() {
         audio.volume = 0;
         await audio.play();
 
+        if (document.hidden) {
+            pauseAudio();
+            return;
+        }
+
         window.removeEventListener('pointerdown', retryAudioOnInteraction);
         window.removeEventListener('keydown', retryAudioOnInteraction);
         updateAudioButton(true);
@@ -556,19 +561,32 @@ function retryAudioOnInteraction(event) {
     startAudio();
 }
 
+function pauseAudio() {
+    clearInterval(fadeTimer);
+    fadeTimer = null;
+    audio.pause();
+    updateAudioButton(false);
+}
+
+document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+        pauseAudio();
+    }
+});
+
 // Autoplay by default
-window.addEventListener('load', startAudio);
+window.addEventListener('load', () => {
+    if (!document.hidden) {
+        startAudio();
+    }
+});
 
 // Manual audio toggle
 btn.addEventListener('click', async () => {
     if (audio.paused) {
         await startAudio();
     } else {
-        clearInterval(fadeTimer);
-        fadeTimer = null;
-
-        audio.pause();
-        updateAudioButton(false);
+        pauseAudio();
     }
 });
 
