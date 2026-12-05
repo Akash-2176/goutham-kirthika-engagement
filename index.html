@@ -27,6 +27,55 @@
 <link rel="preload" href="a/pocket.webp" as="image">
 <link rel="preload" href="a/flap.webp" as="image">
 <title>Goutham & Kiruthika · Engagement</title>
+
+<!-- Hidden looping audio element -->
+<audio id="bg-audio" loop preload="auto">
+  <source src="a/Mangalyam-Theme.m4a" type="audio/mp4">
+</audio>
+
+<!-- Floating overlay button -->
+<button id="audio-overlay-btn" aria-label="Toggle background audio">
+  <img src="a/play.webp" alt="Audio Icon" width="32" height="32">
+</button>
+
+<style>
+  #audio-overlay-btn {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 9999;
+
+    /* Remove default button appearance */
+    background: transparent;
+    border: none;
+    outline: none;
+    padding: 0;
+    margin: 0;
+
+    /* Prevent unwanted styling */
+    appearance: none;
+    -webkit-appearance: none;
+
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#audio-overlay-btn img {
+    display: block;
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    background: transparent;
+}
+
+#audio-overlay-btn:hover {
+    transform: scale(1.05);
+}
+</style>
+
+
 <style>
 /*
 VOICE: tender, festive, formal — a Tamil engagement card you hold in your hand.
@@ -426,6 +475,87 @@ h1,h2{font:italic 400 calc(var(--s)*10.2)/1.04 "Playfair Display",Georgia,serif;
 
 <script src="js/gsap.min.js"></script>
 <script>
+
+/* ---- Audio Control ---- */
+
+const audio = document.getElementById('bg-audio');
+const btn = document.getElementById('audio-overlay-btn');
+const icon = btn.querySelector('img');
+
+const STANDARD_VOLUME = 0.5;
+const FADE_DURATION = 4000;
+const FADE_INTERVAL = 50;
+
+let fadeTimer = null;
+
+// Update button icon and accessibility state
+function updateAudioButton(isPlaying) {
+    icon.src = isPlaying ? 'a/Play.webp' : 'a/Pause.webp';
+
+    btn.setAttribute(
+        'aria-label',
+        isPlaying ? 'Pause background audio' : 'Play background audio'
+    );
+
+    btn.setAttribute('aria-pressed', String(isPlaying));
+}
+
+// Gradual volume fade-in
+function fadeInAudio() {
+    clearInterval(fadeTimer);
+
+    audio.volume = 0;
+
+    const steps = FADE_DURATION / FADE_INTERVAL;
+    const volumeStep = STANDARD_VOLUME / steps;
+    let currentStep = 0;
+
+    fadeTimer = setInterval(() => {
+        currentStep++;
+
+        audio.volume = Math.min(
+            STANDARD_VOLUME,
+            currentStep * volumeStep
+        );
+
+        if (currentStep >= steps) {
+            clearInterval(fadeTimer);
+            fadeTimer = null;
+        }
+    }, FADE_INTERVAL);
+}
+
+// Start audio
+async function startAudio() {
+    try {
+        audio.volume = 0;
+        await audio.play();
+
+        updateAudioButton(true);
+        fadeInAudio();
+
+    } catch (error) {
+        console.log('Audio playback blocked or failed:', error);
+        updateAudioButton(false);
+    }
+}
+
+// Autoplay by default
+window.addEventListener('load', startAudio);
+
+// Manual audio toggle
+btn.addEventListener('click', async () => {
+    if (audio.paused) {
+        await startAudio();
+    } else {
+        clearInterval(fadeTimer);
+        fadeTimer = null;
+
+        audio.pause();
+        updateAudioButton(false);
+    }
+});
+
 {
 /* ---- Edit the event details here ---- */
 const EV={
